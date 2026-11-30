@@ -2849,3 +2849,151 @@ a.vis:focus-visible .vis-in {
     animation: none !important;
   }
 }
+
+/* Les démos IA : l'une sous l'autre ; sur téléphone, on les glisse du doigt (défilement natif). */
+.ia-demos {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(88px, 10vw, 140px);
+}
+@media (max-width: 640px) {
+  .ia-pile {
+    gap: 40px;
+  }
+  .ia-demos {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    margin-inline: -16px; /* la marge de .c sur téléphone */
+    padding: 4px 16px 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .ia-demos::-webkit-scrollbar {
+    display: none;
+  }
+  .ia-demo {
+    flex: 0 0 calc(100% - 34px);
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .ia-demo:last-child {
+    flex-basis: 100%;
+  }
+  .ia-demo.ia-duo,
+  .ia-demo.ia-duo.inverse {
+    display: flex;
+  }
+  .chat-fil {
+    height: 540px;
+    padding: 14px 12px;
+  }
+  .chat-moi,
+  .chat-lui {
+    max-width: 96%;
+    padding: 10px 13px;
+    font-size: 14.5px;
+  }
+  .ia-serveur {
+    padding: 18px 14px;
+  }
+  .ia-serveur ul {
+    gap: 7px;
+  }
+  .ia-serveur li {
+    padding: 7px 9px;
+    font-size: 11.5px;
+  }
+  .ia-sommaire a[aria-current="true"] {
+    background: var(--l-corail);
+    border-color: var(--l-corail);
+    color: var(--l-nuit);
+  }
+
+  /* expertises resserrées */
+  .expertises {
+    padding-block: 72px;
+  }
+  .exp-rangs {
+    gap: 56px;
+    margin-top: 40px;
+  }
+  .exp-rang {
+    gap: 20px;
+  }
+  .exp-texte {
+    gap: 12px;
+  }
+  .exp-texte .mots {
+    display: none;
+  }
+
+  /* pied de page : le menu du bas donne déjà les liens de la page */
+  .pied {
+    padding-top: 56px;
+  }
+  .pied-haut {
+    gap: 32px;
+  }
+  .pied-contacts a {
+    padding-block: 14px;
+  }
+  .pied-nav > div:first-child {
+    display: none;
+  }
+  .pied-marque {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- Le héros sur téléphone ---------- */
+/* Un seul écran : le x en haut, « next » en très grand, les actions sous le pouce. */
+@media (max-width: 640px) {
+  .heros-contenu {
+    min-height: max(100svh, 640px);
+    justify-content: flex-end;
+    padding-top: 190px;
+    padding-bottom: 36px;
+  }
+  h1.titre {
+    font-size: clamp(34px, 10.4vw, 48px);
+    line-height: 1.04;
+  }
+  h1.titre .avant {
+    display: block;
+  }
+  h1.titre em.s {
+    display: block;
+    margin-block: -0.08em -0.02em;
+    font-size: 2.7em;
+    line-height: 0.86;
+  }
+  .heros .sous {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .heros .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .heros .actions .btn {
+    justify-content: center;
+    min-height: 52px;
+    padding-inline: 12px;
+  }
+  /* en haut de page, le menu se limite au logo : « Démarrer un projet » est déjà sous le pouce */
+  .nav-plein {
+    justify-content: center;
+    padding-inline: 9px;
+  }
+  .nav-plein > .btn {
+    display: none;
+  }
+}

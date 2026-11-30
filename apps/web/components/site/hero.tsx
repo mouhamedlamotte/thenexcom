@@ -13,7 +13,8 @@ export function Hero() {
         <h1 className="titre" id="heros-titre">
           <span className="ligne">
             <span>
-              On construit le <em className="s">next</em>
+              <span className="avant">On construit le </span>
+              <em className="s">next</em>
             </span>
           </span>
           <span className="ligne">

@@ -132,6 +132,7 @@ export function HeroScene() {
     const etat = { x: 0, y: 0, e: 0.6 };
     let monde = 0.01;
     const bloc = heros.querySelector<HTMLElement>(".heros-contenu");
+    const titre = heros.querySelector<HTMLElement>("#heros-titre");
     const ligne2 = heros.querySelectorAll<HTMLElement>("#heros-titre .ligne > span")[1];
     const sous = heros.querySelector<HTMLElement>("#heros-sous");
     const actions = heros.querySelector<HTMLElement>("#heros-actions");
@@ -147,7 +148,7 @@ export function HeroScene() {
       return { top: haut, right: gauche + el.offsetWidth, bottom: haut + el.offsetHeight };
     };
     const placer = () => {
-      if (!bloc || !ligne2 || !sous || !actions) return;
+      if (!bloc || !titre || !ligne2 || !sous || !actions) return;
       const r = heros.getBoundingClientRect();
       const w = r.width;
       const h = r.height;
@@ -163,8 +164,16 @@ export function HeroScene() {
         etat.e = Math.max(0.42, Math.min(0.95, (place * monde) / 4.3));
         etat.x = (droite - w / 2) * monde - 2.15 * etat.e;
         etat.y = -((haut + bas) / 2 - h / 2) * monde;
+      } else if (w <= 640) {
+        /* téléphone : le x en grand dans l'espace libre au-dessus du titre, on voit le « next » en premier */
+        const sommet = 92; /* sous le menu */
+        const libre = Math.max(80, boite(titre).top - sommet);
+        const rayon = Math.min(w * 0.3, libre * 0.4);
+        etat.e = (rayon * monde) / 2.15;
+        etat.x = 0;
+        etat.y = -(sommet + libre / 2 - h / 2) * monde;
       } else {
-        /* téléphone : petit x centré sous les boutons */
+        /* tablette : petit x centré sous les boutons */
         etat.e = 0.34;
         etat.x = 0;
         const centre = bas + 48 + (2.15 * etat.e) / monde;

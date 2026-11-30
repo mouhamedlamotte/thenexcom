@@ -53,6 +53,9 @@ Maquette : https://claude.ai/artifact/JBdZozaBBwcESbekR8JKbc. Sections : héros,
 - Héros : le x se cale avec les `offset*` (jamais `getBoundingClientRect` sur le titre animé), sinon il saute au chargement.
 - Les images d'applications sont des liens (`adresses` dans `lib/content.ts`), au survol, cadre pointillé corail autour de **tout le bloc** et image légèrement agrandie. NexImmo = « sur mesure », AlpiGo = « app pour un client ». Nexpay pointe sur `nexpay.thenexcom.com` (à mettre en ligne par Mouhamed) avec un lien GitHub en plus.
 - Téléphone et tablette (≤ 900px) : le menu replié descend **en bas au centre** et se déroule vers le haut. Automatisations en colonne sous 1100px, contrat élargi et lisible.
+- Téléphone (≤ 640px) : les démos IA se glissent à l'horizontale (défilement natif, `ia-glisse.tsx` allume la puce du sommaire) ; sur ordinateur elles restent toutes l'une sous l'autre. Expertises sans la ligne de mots-clés, pied de page sans les liens de la page.
+- Héros sur téléphone (≤ 640px) : un seul écran, le x 3D en grand au-dessus, « next » en très grand sur sa ligne, boutons en bas ; menu réduit au logo en haut de page.
+- Sur téléphone, `.c` a 16px de marge mais `--l-marge` reste à 32px : pour déborder à fond perdu, écrire -16px. Vérifier le débordement en comparant à la largeur de l'appareil, pas à `innerWidth` (qui s'élargit en émulation mobile).
 - Pied de page sans RCCM, NINEA ni forme juridique. Refait le 30/11/2026 : contacts en grandes lignes à icônes, puis « nexcom » sur toute la largeur dont le x tourne en « >> » au survol, en douceur (boucle seulement sans souris).
 - Pas de mention « en essai », « pilote en préparation », « exemple » ni de note « données fictives » à l'écran (demande de Mouhamed). Les données des démos restent inventées.
 - Marges : `--l-max` (1600px) et `--l-marge` dans `globals.css`.
