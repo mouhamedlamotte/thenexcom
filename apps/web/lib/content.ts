@@ -62,8 +62,8 @@ export const expertises: Expertise[] = [
     id: "suivi",
     nom: "Hébergement et suivi",
     etiquette: "Hébergement et suivi",
-    titre: "En ligne, et ça le reste",
-    texte: "Serveur, nom de domaine, sauvegardes, corrections et formation. Tu écris sur WhatsApp, on répond.",
+    titre: "On l'héberge, on le répare",
+    texte: "On met ton site ou ton application sur Internet, on sauvegarde tes données et on corrige les bugs. On forme ton équipe, et si quelque chose bloque, tu nous écris sur WhatsApp.",
     mots: "Hébergement · Sauvegardes · Assistance · Audit",
   },
 ];
