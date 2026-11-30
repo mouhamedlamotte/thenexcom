@@ -131,7 +131,7 @@ export const ia = {
     texte: "Un client paie : le reçu part, la caisse se met à jour et tu reçois le point le soir. Personne n'a rien tapé.",
   },
   mcp: {
-    titre: "MCP : demande-le à Claude",
+    titre: "MCP : demande‑le à Claude",
     texte: "Tu demandes à Claude de créer une facture, et elle apparaît dans ton logiciel. MCP, c'est la prise qui relie les deux.",
   },
   clients: {

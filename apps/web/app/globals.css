@@ -2666,3 +2666,186 @@ a.vis:focus-visible .vis-in {
     transition: none;
   }
 }
+
+/* ---------- Téléphone et tablette ---------- */
+/* automatisations : cinq étapes sur une ligne, sinon l'une sous l'autre ; jamais d'étape orpheline */
+@media (min-width: 1100px) {
+  .ia-flux ol {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1099px) {
+  .ia-flux ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .ia-flux li {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+  .ia-flux li code {
+    flex: none;
+    width: 56px;
+  }
+  /* le trait qui relie une étape à la suivante */
+  .ia-flux li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 44px;
+    top: calc(100% + 4px);
+    width: 2px;
+    height: 18px;
+    background: var(--l-corail);
+  }
+  .ia-flux .ia-tirets {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .ia {
+    padding-block: 72px;
+  }
+  .ia-pile {
+    gap: 72px;
+  }
+  .ia-demo {
+    gap: 24px;
+  }
+  .chat-fil {
+    height: 520px;
+    padding: 16px;
+  }
+  .chat-moi,
+  .chat-lui {
+    max-width: 92%;
+    font-size: 15px;
+  }
+  /* le contrat se lit : texte à taille fixe, feuille raccourcie après le premier article */
+  .feuilles {
+    padding-inline: 6px;
+  }
+  .feuille {
+    aspect-ratio: auto;
+  }
+  .bail {
+    padding: 22px 18px 18px;
+    font-size: 13px;
+  }
+  .bail h4 {
+    margin-top: 18px;
+    font-size: 34px;
+  }
+  .bail-tete,
+  .bail small,
+  .bail-signatures small {
+    font-size: 10.5px;
+  }
+  .bail-tete {
+    padding-bottom: 12px;
+  }
+  .bail-marque i {
+    width: 10px;
+    height: 10px;
+  }
+  .bail-marque {
+    gap: 7px;
+  }
+  .bail-parties {
+    margin-top: 16px;
+  }
+  .bail dl {
+    margin-top: 14px;
+  }
+  .bail dl div {
+    padding-block: 8px;
+  }
+  .bail p {
+    margin-top: 10px;
+  }
+  .bail p ~ p:not(.bail-sous) {
+    display: none;
+  }
+  .bail-signatures {
+    margin-top: 18px;
+  }
+  .bail-signatures span {
+    font-size: 30px;
+  }
+  /* zones à toucher plus hautes */
+  .lien-p {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+/* tablette et petit portable : le contrat prend toute la largeur, son texte passe sous sa description */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .ia-duo.inverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ia-duo.inverse .ia-tete {
+    order: 0;
+  }
+  .ia-doc {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .bail {
+    font-size: max(11.5px, 2.75cqw);
+  }
+  .bail p ~ p:not(.bail-sous) {
+    display: none;
+  }
+  .feuille {
+    aspect-ratio: auto;
+  }
+  .bail-signatures {
+    margin-top: 6cqw;
+  }
+}
+
+/* Sur téléphone et tablette, le menu replié descend en bas au centre : à portée du pouce, il ne cache plus les titres. */
+@media (max-width: 900px) {
+  .nav:has(.nav-barre:not([data-etat="plein"])) {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    animation: nav-monte 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav:has(.nav-barre:not([data-etat="plein"])) .nav-rang {
+    justify-content: center;
+  }
+  /* ouvert, il se déroule vers le haut : les liens au-dessus, l'île reste sous le pouce */
+  .nav-barre:not([data-etat="plein"]) .nav-ile {
+    top: auto;
+    bottom: 0;
+  }
+  .nav-deroule {
+    top: 0;
+    padding: 10px 8px 6px;
+    transform: translateY(8px);
+  }
+  .nav-barre:not([data-etat="plein"]) .nav-ile .fl {
+    transform: rotate(180deg);
+  }
+  .nav-barre[data-etat="ouvert"] .nav-ile .fl {
+    transform: none;
+  }
+  .pied {
+    padding-bottom: 104px;
+  }
+}
+@keyframes nav-monte {
+  from {
+    translate: 0 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    animation: none !important;
+  }
+}

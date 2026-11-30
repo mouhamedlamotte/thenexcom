@@ -52,6 +52,7 @@ Maquette : https://claude.ai/artifact/JBdZozaBBwcESbekR8JKbc. Sections : héros,
 - Les deux x arrivent en « >> » (next) en premier, sans attendre.
 - Héros : le x se cale avec les `offset*` (jamais `getBoundingClientRect` sur le titre animé), sinon il saute au chargement.
 - Les images d'applications sont des liens (`adresses` dans `lib/content.ts`), au survol, cadre pointillé corail autour de **tout le bloc** et image légèrement agrandie. NexImmo = « sur mesure », AlpiGo = « app pour un client ». Nexpay pointe sur `nexpay.thenexcom.com` (à mettre en ligne par Mouhamed) avec un lien GitHub en plus.
+- Téléphone et tablette (≤ 900px) : le menu replié descend **en bas au centre** et se déroule vers le haut. Automatisations en colonne sous 1100px, contrat élargi et lisible.
 - Pied de page sans RCCM, NINEA ni forme juridique. Refait le 30/11/2026 : contacts en grandes lignes à icônes, puis « nexcom » sur toute la largeur dont le x tourne en « >> » au survol, en douceur (boucle seulement sans souris).
 - Pas de mention « en essai », « pilote en préparation », « exemple » ni de note « données fictives » à l'écran (demande de Mouhamed). Les données des démos restent inventées.
 - Marges : `--l-max` (1600px) et `--l-marge` dans `globals.css`.
