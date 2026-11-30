@@ -34,7 +34,7 @@ export function SiteHeader() {
     if (!b || !i || !d || !parent) return;
     const largeurIle = Math.ceil(i.scrollWidth) + 2;
     if (etat === "plein") {
-      b.style.width = `${Math.min(parent.clientWidth, 1216)}px`;
+      b.style.width = `${parent.clientWidth}px`;
       b.style.height = `${H_PLEIN}px`;
     } else if (etat === "ile") {
       b.style.width = `${largeurIle}px`;

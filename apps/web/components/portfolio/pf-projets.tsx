@@ -105,8 +105,8 @@ export function PfProjets() {
         <Projet>
           <div className={cl("cadre")}>
             <Image
-              src="/img/portfolio/nexpay.webp"
-              alt="Maquette du tableau de bord Nexpay : volume encaissé par Wave et Orange Money, flux des paiements en direct, livraisons de webhooks"
+              src="/img/portfolio/nexpay-tableau.webp"
+              alt="Maquette du tableau de bord Nexpay : montants encaissés, répartition entre Wave et Orange Money, dernières transactions"
               width={1600}
               height={900}
               sizes="(min-width: 900px) 720px, 92vw"

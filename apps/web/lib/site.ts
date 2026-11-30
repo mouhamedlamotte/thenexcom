@@ -24,9 +24,9 @@ export const site = {
 /** Liens de l'en-tête. */
 export const nav = [
   { href: "#accueil", label: "Accueil" },
+  { href: "#ia", label: "IA" },
   { href: "#expertises", label: "Expertises" },
   { href: "#realisations", label: "Réalisations" },
-  { href: "#methode", label: "Méthode" },
   { href: "#contact", label: "Contact" },
 ] as const;
 

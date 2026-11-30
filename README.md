@@ -44,7 +44,7 @@ personnage) et `docs/maquettes/` (landing et portfolio). Voir aussi `CLAUDE.md`.
 ## Contenu
 
 - Coordonnées, navigation et liens de contact : `apps/web/lib/site.ts`
-- Textes des sections (diff, modules, réalisations, étapes) : `apps/web/lib/content.ts`, au tutoiement
+- Textes des sections (expertises, réalisations, IA) : `apps/web/lib/content.ts`, au tutoiement
 - Images : `apps/web/public/img` (captures réelles de Salonify Pro, données de démonstration)
 
 Le contact passe par WhatsApp et e-mail (liens pré-remplis), sans formulaire ni base de données.

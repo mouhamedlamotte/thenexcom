@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type * as Three from "three";
+import { monterX } from "./x-3d";
 
 /*
  * Le décor du héros, en deux couches :
@@ -12,15 +13,6 @@ import type * as Three from "three";
  * Le x est calé sur la grille de la page : bord droit = bord droit du contenu, centré sur le texte.
  * prefers-reduced-motion : le x est posé, rien ne bouge seul. Sans WebGL : la grille seule.
  */
-
-const POLY = [
-  [220, 220],
-  [343.2, 220],
-  [516.8, 500],
-  [343.2, 780],
-  [220, 780],
-  [393.6, 500],
-] as const;
 
 const borne = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const lisse = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -143,6 +135,17 @@ export function HeroScene() {
     const ligne2 = heros.querySelectorAll<HTMLElement>("#heros-titre .ligne > span")[1];
     const sous = heros.querySelector<HTMLElement>("#heros-sous");
     const actions = heros.querySelector<HTMLElement>("#heros-actions");
+    /* Position dans le héros d'après la mise en page seule (offset*) : les animations d'entrée du titre
+       (translateY) sont ignorées, sinon le x et la grille se calent trop bas puis sautent. */
+    const boite = (el: HTMLElement) => {
+      let gauche = 0;
+      let haut = 0;
+      for (let n: HTMLElement | null = el; n && n !== heros; n = n.offsetParent as HTMLElement | null) {
+        gauche += n.offsetLeft;
+        haut += n.offsetTop;
+      }
+      return { top: haut, right: gauche + el.offsetWidth, bottom: haut + el.offsetHeight };
+    };
     const placer = () => {
       if (!bloc || !ligne2 || !sous || !actions) return;
       const r = heros.getBoundingClientRect();
@@ -151,12 +154,10 @@ export function HeroScene() {
       monde = (2 * Math.tan((15 * Math.PI) / 180) * 14) / h; /* unités 3D par pixel au plan z = 0 */
       const cs = getComputedStyle(bloc);
       const droite = bloc.getBoundingClientRect().right - parseFloat(cs.paddingRight) - r.left;
-      const l2 = ligne2.getBoundingClientRect();
-      const so = sous.getBoundingClientRect();
-      const ac = actions.getBoundingClientRect();
-      const finTexte = Math.max(l2.right, so.right, ac.right) - r.left;
-      const haut = l2.top - r.top;
-      const bas = ac.bottom - r.top;
+      const l2 = boite(ligne2);
+      const finTexte = Math.max(l2.right, boite(sous).right, boite(actions).right);
+      const haut = l2.top;
+      const bas = boite(actions).bottom;
       if (w > 900) {
         const place = droite - finTexte - 64;
         etat.e = Math.max(0.42, Math.min(0.95, (place * monde) / 4.3));
@@ -219,84 +220,10 @@ export function HeroScene() {
         canvasX.style.display = "none";
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.toneMapping = THREE.NoToneMapping;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
       camera.position.set(0, 0, 14);
-
-      /* studio : des boîtes à lumière pour les reflets du vernis */
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const studio = new THREE.Scene();
-      studio.background = new THREE.Color(0x121a4a).convertSRGBToLinear();
-      const boites: [number, number, number, number, number, number, number][] = [
-        [9, 2.2, -3, 6, 4, 0xffffff, 1.5],
-        [2, 8, 7, 0.5, 2, 0xf2604a, 0.7],
-        [3, 7, 6, 0, -5, 0xa9b8ff, 1.1],
-        [10, 1.2, 0, -6, 1, 0x1f2a6b, 1.1],
-        [3, 1, -4, 4, -5, 0xffe7a3, 0.6],
-      ];
-      for (const [w, h, x, y, z, c, f] of boites) {
-        const m = new THREE.Mesh(
-          new THREE.PlaneGeometry(w, h),
-          new THREE.MeshBasicMaterial({ color: new THREE.Color(c).convertSRGBToLinear().multiplyScalar(f), side: THREE.DoubleSide }),
-        );
-        m.position.set(x, y, z);
-        m.lookAt(0, 0, 0);
-        studio.add(m);
-      }
-      scene.environment = pmrem.fromScene(studio, 0.03).texture;
-      const cle = new THREE.DirectionalLight(0xfff1ea, 0.8);
-      cle.position.set(-3, 5, 6);
-      scene.add(cle);
-      const contre = new THREE.DirectionalLight(0xa9b8ff, 0.65);
-      contre.position.set(5, 1, -6);
-      scene.add(contre);
-      scene.add(new THREE.AmbientLight(0xf2604a, 0.16));
-      const suiveuse = new THREE.PointLight(0xffe7d9, 0.45, 22, 2);
-      suiveuse.position.set(0, 0, 5);
-      scene.add(suiveuse);
-
-      /* les chevrons, repris tels quels du logo : 560 unités → 4 unités 3D */
-      const S = 1 / 140;
-      const matiere = new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color(0xf2604a).convertSRGBToLinear(),
-        emissive: new THREE.Color(0xf2604a).convertSRGBToLinear().multiplyScalar(0.14),
-        roughness: 0.3,
-        metalness: 0,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.12,
-        envMapIntensity: 0.7,
-      });
-      const geometrie = (miroir: boolean) => {
-        const pts = POLY.map(([px, py]) => {
-          const x = (px - 500) * S;
-          return [miroir ? -x : x, -(py - 500) * S] as const;
-        });
-        const cx = pts.reduce((acc, p) => acc + p[0], 0) / pts.length;
-        const f = new THREE.Shape();
-        pts.forEach((p, i) => (i ? f.lineTo(p[0] - cx, p[1]) : f.moveTo(p[0] - cx, p[1])));
-        f.closePath();
-        const geo = new THREE.ExtrudeGeometry(f, {
-          depth: 0.6,
-          bevelEnabled: true,
-          bevelThickness: 0.08,
-          bevelSize: 0.06,
-          bevelSegments: 8,
-          curveSegments: 1,
-        });
-        geo.translate(0, 0, -0.3);
-        return { geo, cx };
-      };
-      const gG = geometrie(false);
-      const gD = geometrie(true);
-      const cg = new THREE.Mesh(gG.geo, matiere);
-      const cd = new THREE.Mesh(gD.geo, matiere);
-      const logo = new THREE.Group();
-      logo.add(cg, cd);
-      scene.add(logo);
+      const { logo, cg, cd, cle, suiveuse, matiere, gG, gD } = monterX(THREE, renderer, scene);
       /* traînée : trois copies translucides qui suivent le x quand il fonce */
       const fantomes: Scene3D["fantomes"] = [];
       for (let k = 1; k <= 3; k++) {
@@ -319,13 +246,15 @@ export function HeroScene() {
     /* ---------- Le « next » : états et interactions ---------- */
     const souris = { x: 0, y: 0, cx: 0, cy: 0 };
     let vise = false;
-    let u = 0;
-    let cibleU = 0;
-    let dashT = -1;
-    let auto = 2.4;
-    let claqueT = 0.78;
-    let dejaRetourne = false;
-    const debut = performance.now() + 250;
+    /* On arrive sur le « next » : déjà en « >> », il fonce aussitôt, puis revient en x. */
+    let u = reduit ? 0 : 1;
+    let cibleU = u;
+    let dashT = reduit ? -1 : 0.35;
+    let auto = 7.5;
+    let claqueT = -1;
+    let dejaRetourne = !reduit;
+    let parti = false; /* le x est monté : le temps de l'animation commence là */
+    let debut = performance.now();
     const temps = () => (performance.now() - debut) / 1000;
     const DUREE = 1.25;
     const AMPL = 1.5;
@@ -364,7 +293,7 @@ export function HeroScene() {
       const dt = avant ? Math.min(64, now - avant) : 16;
       avant = now;
 
-      if (s3) {
+      if (s3 && parti) {
         const { logo, cg, cd, cle, suiveuse, fantomes, renderer, scene, camera } = s3;
         souris.x = lisse(souris.x, souris.cx, reduit ? 1 : 0.06);
         souris.y = lisse(souris.y, souris.cy, reduit ? 1 : 0.06);
@@ -384,7 +313,7 @@ export function HeroScene() {
         if (uAvant > 0.5 && u <= 0.5 && dejaRetourne) claqueT = t;
         if (u > 0.9) dejaRetourne = true;
 
-        const a = reduit ? 1 : sortieExpo(borne(t / 1.2));
+        const a = reduit ? 1 : sortieExpo(borne(t / 0.6));
         const kc = borne((t - claqueT) / 0.5);
         let rebond = 0;
         let flash = 0;
@@ -396,11 +325,11 @@ export function HeroScene() {
         const vitesse = d >= 0 && d < 0.32 ? 1 - d / 0.32 : 0;
         if (d >= 0 && d < 0.05) elan = Math.max(elan, 1.6);
 
-        cg.position.x = s3.reposG - (1 - a) * 9 - 0.25 * u;
-        cd.position.x = s3.reposD + (1 - a) * 9 - 0.5 * u;
-        cg.position.z = cd.position.z = (1 - a) * 3;
-        cg.rotation.y = -(1 - a) * 2.6;
-        cd.rotation.y = (1 - a) * 2.6 + Math.PI * u;
+        cg.position.x = s3.reposG - (1 - a) * 0.9 - 0.25 * u;
+        cd.position.x = s3.reposD + (1 - a) * 0.9 - 0.5 * u;
+        cg.position.z = cd.position.z = 0;
+        cg.rotation.y = -(1 - a) * 1.4;
+        cd.rotation.y = (1 - a) * 1.4 + Math.PI * u;
 
         const dx = AMPL * c * etat.e;
         logo.position.set(etat.x + dx, etat.y + (reduit ? 0 : Math.sin(t * 0.9) * 0.06 * etat.e), 0);
@@ -447,16 +376,25 @@ export function HeroScene() {
     window.addEventListener("pointermove", surMouvement, { passive: true });
     heros.addEventListener("click", surClic);
     document.addEventListener("visibilitychange", relancer);
-    document.fonts?.ready.then(taille);
-    const recalage = window.setTimeout(taille, 1500); /* une fois l'entrée du titre terminée */
-    taille();
-    relancer();
-    void monter3D().then(relancer);
+    /* La 3D se charge tout de suite, en même temps que les polices (qui fixent la place du x). */
+    const polices = document.fonts?.ready ?? Promise.resolve();
+    void polices.then(() => {
+      if (arrete) return;
+      taille();
+      relancer();
+    });
+    void Promise.all([polices, monter3D()]).then(() => {
+      if (arrete) return;
+      debut = performance.now();
+      parti = true;
+      taille();
+      relancer();
+      canvasX.classList.add("pret");
+    });
 
     return () => {
       arrete = true;
       cancelAnimationFrame(raf);
-      window.clearTimeout(recalage);
       obs.disconnect();
       window.removeEventListener("resize", taille);
       window.removeEventListener("pointermove", surMouvement);

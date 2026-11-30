@@ -35,9 +35,27 @@ La landing a évolué par rapport à la maquette « Sur mesure » ci-dessus (pro
 - Tout en sombre : nuit #0C1029, indigo #121A4A (héros, réalisations, appel final), bleu nuit #171F55 (studio, méthode). Aucune section claire.
 - Titres en **Instrument Sans** 500 (`@fontsource/instrument-sans`), mot fort en Instrument Serif italique corail, texte en Hanken Grotesk.
 - Héros : grille en perspective + le x du logo en 3D (`three`, chargé à la demande dans `components/site/hero-scene.tsx`), qui se retourne en « >> » et fonce : c'est le « next ». Menu en capsule indigo détachée.
-- Sections : héros, studio, expertises (dépliables), réalisations (Salonify / NexImmo / Nexpay), méthode, qui est derrière, FAQ, appel final. Styles en CSS simple dans `app/globals.css`, textes dans `lib/content.ts`.
+- Sections d'origine remplacées par la revue du 30/11/2026 (ci-dessous). Styles en CSS simple dans `app/globals.css`, textes dans `lib/content.ts`.
 - Règles demandées par Mouhamed : **aucun prix sur le site**, **pas de faux scroll** (rien d'épinglé ni piloté par le défilement), pas de murs de cartes.
-- À fournir : délai réel de la maquette (`etapes` dans `lib/content.ts`), liens LinkedIn / Instagram, vraies captures NexImmo et Nexpay (aujourd'hui dessinées en code avec des données fictives).
+- À fournir : liens LinkedIn / Instagram, vraies captures NexImmo et Nexpay (dessinées en code avec des données fictives).
+
+### Revue du 30/11/2026
+
+Maquette : https://claude.ai/artifact/JBdZozaBBwcESbekR8JKbc. Sections : héros, IA, studio, expertises, réalisations, qui est derrière, appel final. **Plus de méthode ni de FAQ** (elles reprenaient les conditions propres à NexImmo).
+- Studio : une seule phrase (« Tu connais ton métier… »), sans produit ni chiffre. Ne pas mettre en avant « un seul interlocuteur » ni l'appel de 15 minutes.
+- Expertises : six rangées alternées, chaque visuel en grand. Pas de liste numérotée, de barre de progression ni de panneau collé.
+- Réalisations : bento, Salonify en vedette à côté d'AlpiGo, puis NexImmo et Nexpay. Vraie capture NexImmo (compte d'essai) ; captures AlpiGo tirées de `~/Videos/alpigo-presentation/_build/video/assets` : ne jamais publier celles qui montrent une adresse, un téléphone ou un e-mail.
+- IA, au premier plan juste après le héros (« L'IA au centre de ton produit. », sans surtitre ni icône) : agents, automatisations (n8n), MCP, assistant client, lecture de documents, tout visible et animé, sans onglets. Les noms d'outils MCP viennent de nexcom-invoice ; les données sont fictives.
+- Les deux x 3D (héros et appel final) partagent matière et lumières : `components/site/x-3d.ts`. Pas de halo derrière celui du bas.
+- Animations : **pas d'apparitions au défilement** (jugées vues et revues), mais les visuels **vivent** en boucle (livreur sur la carte, page qui défile, maquette qui devient écran, notifications dans le bento ; pause hors écran, `hors-champ.tsx`). Au survol, seulement « » » sur les boutons corail (la loupe à viseur a été retirée à la demande de Mouhamed).
+- L'agent est un chat (`ia-chat.tsx`) : réponse rapide, demandes à cliquer.
+- Les deux x arrivent en « >> » (next) en premier, sans attendre.
+- Héros : le x se cale avec les `offset*` (jamais `getBoundingClientRect` sur le titre animé), sinon il saute au chargement.
+- Les images d'applications sont des liens (`adresses` dans `lib/content.ts`), au survol, cadre pointillé corail autour de **tout le bloc** et image légèrement agrandie. NexImmo = « sur mesure », AlpiGo = « app pour un client ». Nexpay pointe sur `nexpay.thenexcom.com` (à mettre en ligne par Mouhamed) avec un lien GitHub en plus.
+- Pied de page sans RCCM, NINEA ni forme juridique. Refait le 30/11/2026 : contacts en grandes lignes à icônes, puis « nexcom » sur toute la largeur dont le x tourne en « >> » au survol, en douceur (boucle seulement sans souris).
+- Pas de mention « en essai », « pilote en préparation », « exemple » ni de note « données fictives » à l'écran (demande de Mouhamed). Les données des démos restent inventées.
+- Marges : `--l-max` (1600px) et `--l-marge` dans `globals.css`.
+- **AlpiGo n'est pas un produit de Mouhamed** : montré seulement pour les applications mobiles, jamais comme design de nexcom. Accord du propriétaire à obtenir avant mise en ligne.
 
 ### Portfolio (validé le 25/11/2026)
 
@@ -46,7 +64,7 @@ Servi sur `/@mouhamedlamotte` : la page est dans `apps/web/app/mouhamed-lamotte`
 - Héros « Nom » : le nom en très grand, le personnage, et le décor « Plan » (papier quadrillé, lignes de construction posées sur le vrai texte, cotes en px réels, une note à la main).
 - Une teinte par section (nuit, indigo, bleu nuit), aucun dégradé décoratif. Menu en île à droite comme la landing.
 - Projets mis en avant : Salonify, NexImmo (« fait sur mesure ») et Nexpay (open source) ; le reste en index, l'écran suit la souris. Parcours en timeline : la liste défile, la fiche à droite reste collée.
-- `public/img/portfolio/nexpay.webp` est une maquette du tableau de bord Nexpay, dans la DA propre à Nexpay (encre, violet #8B7CFF, Geist / Geist Mono), données fictives, en attendant la refonte de l'app.
+- `public/img/portfolio/nexpay-tableau.webp` : maquette du tableau de bord Nexpay, direction validée le 30/11/2026 (graphite #101113, citron #C8F169, DM Sans, disposition à la NexImmo / Salonify ; source : planche « NexpayCitron » de claude.ai/artifact/ApFXS9HmSLwxSz2qr8TMdQ). Données fictives. Utilisée aussi par la landing.
 
 ### État de la migration
 
@@ -54,7 +72,7 @@ Servi sur `/@mouhamedlamotte` : la page est dans `apps/web/app/mouhamed-lamotte`
 2. ~~Logo, `icon.png`, `apple-icon.png`, image OG~~ : fait (`opengraph-image.tsx` génère l'OG au build).
 3. ~~Sections de la landing selon la maquette, `lib/content.ts` au tutoiement~~ : fait.
 4. ~~README~~ : fait.
-5. ~~Portfolio~~ : fait (`/@mouhamedlamotte`). À compléter sur la landing : délai réel de la maquette (`etapes` dans `lib/content.ts`), liens LinkedIn / Instagram.
+5. ~~Portfolio~~ : fait (`/@mouhamedlamotte`). À compléter sur la landing : liens LinkedIn / Instagram.
 
 ## Commandes
 

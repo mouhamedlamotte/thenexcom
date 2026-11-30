@@ -641,7 +641,7 @@
   height: 1.5px;
   background: var(--corail);
 }
-/* Nexpay : la notification de webhook posée sur l'écran (dans la DA de Nexpay : encre, violet, chasse fixe) */
+/* Nexpay : la notification de webhook posée sur l'écran (dans la DA de Nexpay : graphite, citron, chasse fixe) */
 .hook {
   position: absolute;
   right: -4%;
@@ -651,11 +651,11 @@
   gap: 6px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: #09090f;
-  border: 1px solid rgba(139, 124, 255, 0.45);
+  background: #101113;
+  border: 1px solid rgba(200, 241, 105, 0.4);
   box-shadow:
     0 30px 60px -20px rgba(0, 0, 0, 0.9),
-    0 0 40px -12px rgba(139, 124, 255, 0.55);
+    0 0 40px -12px rgba(200, 241, 105, 0.35);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px;
   color: #ececf4;
@@ -674,7 +674,7 @@
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8b7cff;
+  color: #c8f169;
 }
 .hook-tete i {
   width: 7px;

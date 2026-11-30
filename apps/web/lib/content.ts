@@ -1,136 +1,145 @@
 /**
- * Textes de la landing (validée le 25/11/2026). Tutoiement, phrases courtes, aucun prix sur le site.
- * Les conditions reprises ici (essai, données exportables, paiement en deux fois, délai NexImmo) viennent
- * du devis réel NexImmo (docs/modeles/). Aucun vocabulaire de couture.
+ * Textes de la landing (revue le 30/11/2026). Tutoiement, phrases courtes, aucun prix sur le site.
+ * Pas de FAQ ni de conditions commerciales : elles se décident au devis, projet par projet.
+ * Aucun vocabulaire de couture.
  */
 
-export const faits = [
-  { valeur: "3", texte: "produits construits et en ligne : Salonify, NexImmo, Nexpay" },
-  { valeur: "15 min", texte: "pour le premier appel, gratuit, sans engagement" },
-  { valeur: "1", texte: "seul interlocuteur, de la maquette à la mise en ligne" },
-];
-
 export type Expertise = {
-  id: string;
+  id: "mobile" | "logiciel" | "web" | "paiement" | "design" | "suivi";
+  /** Nom court, repris dans le pied de page. */
   nom: string;
+  etiquette: string;
+  titre: string;
   texte: string;
-  livrables: string[];
-  visuel: "site" | "logiciel" | "paiement" | "design" | "suivi";
+  mots: string;
 };
 
 export const expertises: Expertise[] = [
   {
-    id: "web",
-    nom: "Sites et applications web",
-    texte:
-      "Des sites rapides, bien référencés, qui donnent envie de te contacter. Et des applications web pour tes clients ou ton équipe.",
-    livrables: ["Sites vitrines et landing pages", "Espaces clients, réservations, commandes", "Référencement local et fiche Google"],
-    visuel: "site",
+    id: "mobile",
+    nom: "Applications mobiles",
+    etiquette: "Applications mobiles · AlpiGo",
+    titre: "Des apps qu'on garde sur son téléphone",
+    texte: "Android et iOS depuis le même code. Commande, paiement et suivi sur la carte, côté client comme côté livreur.",
+    mots: "Flutter · Notifications · Géolocalisation",
   },
   {
-    id: "logiciels",
-    nom: "Logiciels de gestion et SaaS",
+    id: "logiciel",
+    nom: "Logiciels de gestion",
+    etiquette: "Logiciels de gestion · Salonify",
+    titre: "Le cahier et l'Excel, dans un seul outil",
     texte:
-      "On remplace le cahier, l'Excel et les calculs à la main par un outil pensé pour ton métier. Ou on adapte un de nos produits.",
-    livrables: ["Caisse, stock, loyers, factures, équipe", "Applications mobiles Android et iOS", "Nos produits : Salonify, NexImmo"],
-    visuel: "logiciel",
+      "La caisse, l'équipe et la part de chacun, calculée toute seule. Sur ordinateur pour le gérant, sur téléphone pour l'équipe.",
+    mots: "Caisse · Stock · Loyers · Factures · Équipe",
+  },
+  {
+    id: "web",
+    nom: "Sites web",
+    etiquette: "Sites et applications web · salonify.sn",
+    titre: "Un site qui donne envie d'écrire",
+    texte: "Rapide, bien référencé, clair sur ce que tu vends. Et des espaces en ligne pour tes clients.",
+    mots: "Landing pages · Réservations · Référencement local",
   },
   {
     id: "paiement",
-    nom: "Paiement mobile et automatisations",
+    nom: "Paiement et automatisations",
+    etiquette: "Paiement et automatisations · Nexpay",
+    titre: "L'argent arrive, le message part",
     texte:
-      "Wave, Orange Money et carte branchés dès le premier jour. Les rappels, relances et confirmations partent seuls sur WhatsApp.",
-    livrables: ["Paiement en ligne, lien ou QR code", "Rappels et relances WhatsApp automatiques", "Assistant IA pour les questions fréquentes"],
-    visuel: "paiement",
+      "Wave, Orange Money et carte. Le paiement confirmé déclenche le reçu, et les rappels partent seuls sur WhatsApp.",
+    mots: "Lien de paiement · QR code · Webhooks · Rappels",
   },
   {
     id: "design",
-    nom: "Design d'interface et identité",
+    nom: "Design",
+    etiquette: "Design d'interface · Salonify",
+    titre: "Tu vois ton produit avant le code",
     texte:
-      "Tu vois ton produit avant qu'une ligne de code soit écrite. Maquettes, parcours, et une identité qui tient sur tous les écrans.",
-    livrables: ["Maquettes et prototypes cliquables", "Logo, couleurs, typographie", "Design system pour ton équipe"],
-    visuel: "design",
+      "Maquettes et parcours cliquables, puis des couleurs, une typo et des composants qui tiennent sur tous les écrans.",
+    mots: "Prototypes · Identité · Design system",
   },
   {
     id: "suivi",
-    nom: "Hébergement, suivi et formation",
-    texte:
-      "Après la mise en ligne, on reste. Serveur, sauvegardes, corrections, assistance sur WhatsApp, et on forme ton équipe à l'outil.",
-    livrables: ["Hébergement, nom de domaine, sauvegardes", "Corrections et assistance WhatsApp", "Audit de tes outils et formation"],
-    visuel: "suivi",
+    nom: "Hébergement et suivi",
+    etiquette: "Hébergement et suivi",
+    titre: "En ligne, et ça le reste",
+    texte: "Serveur, nom de domaine, sauvegardes, corrections et formation. Tu écris sur WhatsApp, on répond.",
+    mots: "Hébergement · Sauvegardes · Assistance · Audit",
   },
 ];
 
 export type Projet = {
-  id: "salonify" | "neximmo" | "nexpay";
+  id: "salonify" | "alpigo" | "neximmo" | "nexpay";
   nom: string;
   meta: string;
   texte: string;
-  tags: string[];
-  lien?: { href: string; texte: string };
+  liens: { href: string; texte: string }[];
 };
 
-export const projets: Projet[] = [
-  {
+/** Les adresses publiques des applications : les images y mènent. */
+export const adresses = {
+  salonify: { href: "https://salonify.sn", nom: "salonify.sn" },
+  alpigo: { href: "https://alpigo.fr", nom: "alpigo.fr" },
+  neximmo: { href: "https://neximmo.thenexcom.com", nom: "neximmo.thenexcom.com" },
+  nexpay: { href: "https://nexpay.thenexcom.com", nom: "nexpay.thenexcom.com" },
+};
+
+/** Le bento des réalisations. AlpiGo est une application faite pour un client. */
+export const projets: Record<Projet["id"], Projet> = {
+  salonify: {
     id: "salonify",
     nom: "Salonify",
     meta: "SaaS · salons de coiffure · en ligne",
-    texte:
-      "Les salons tenaient leur caisse et leur équipe dans un cahier. Salonify met tout dans une app mobile pour l'équipe et un tableau de bord pour le gérant, avec la part de chaque coiffeur calculée toute seule.",
-    tags: ["App mobile", "Tableau de bord web", "Wave · Orange Money", "Abonnements"],
-    lien: { href: "https://salonify.sn", texte: "salonify.sn" },
+    texte: "La caisse, l'équipe et la part de chaque coiffeur, sans cahier.",
+    liens: [{ href: "https://salonify.sn", texte: "salonify.sn" }],
   },
-  {
+  alpigo: {
+    id: "alpigo",
+    nom: "AlpiGo",
+    meta: "Livraison · app pour un client",
+    texte: "Commander, payer, suivre sa livraison sur la carte.",
+    liens: [{ href: "https://alpigo.fr", texte: "alpigo.fr" }],
+  },
+  neximmo: {
     id: "neximmo",
     nom: "NexImmo",
-    meta: "Gestion locative · en essai",
-    texte:
-      "Pour une propriétaire qui gérait son immeuble à la main : qui a payé, qui est en retard, les contrats, les reçus, et les rappels qui partent seuls sur WhatsApp.",
-    tags: ["Loyers et reçus", "Contrats de bail", "Rappels WhatsApp", "Reprise de l'Excel"],
+    meta: "Gestion locative · sur mesure",
+    texte: "Qui a payé, qui est en retard, les contrats et les reçus.",
+    liens: [{ href: "https://neximmo.thenexcom.com", texte: "Ouvrir NexImmo" }],
   },
-  {
+  nexpay: {
     id: "nexpay",
     nom: "Nexpay",
     meta: "API de paiement · open source",
-    texte:
-      "Brancher le mobile money dans une app, sans y laisser sa santé. Une seule API pour Wave, Orange Money et la suite, celle qu'on utilise dans nos propres produits.",
-    tags: ["API", "Wave", "Orange Money", "Open source"],
-    lien: { href: "https://github.com/mouhamedlamotte/nexpay", texte: "Voir sur GitHub" },
+    texte: "Une seule API pour Wave et Orange Money.",
+    liens: [
+      { href: "https://nexpay.thenexcom.com", texte: "nexpay.thenexcom.com" },
+      { href: "https://github.com/mouhamedlamotte/nexpay", texte: "GitHub" },
+    ],
   },
-];
+};
 
-// TODO: remplacer « Avant le code » par le délai réel de la maquette quand il est fixé.
-export const etapes = [
-  { quand: "15 minutes", titre: "Le premier appel", texte: "Gratuit. Tu racontes ton activité, on pose les bonnes questions." },
-  { quand: "Avant le code", titre: "La maquette", texte: "Tu vois ton produit écran par écran, et le devis est fixé par écrit." },
-  { quand: "Chaque semaine", titre: "Les démos", texte: "Une version en ligne à tester. Tu ajustes en route, pas à la fin." },
-  { quand: "Le jour J", titre: "En ligne, et suivi", texte: "Hébergé, sauvegardé, et on reste joignable sur WhatsApp après." },
-];
-
-export const engagements = [
-  { titre: "Tu essaies d'abord", texte: "Avec tes vraies données, avant de décider de continuer." },
-  { titre: "Tes données sont à toi", texte: "Récupérables en Excel à tout moment, même si tu arrêtes." },
-  { titre: "Un seul interlocuteur", texte: "Le même du premier appel jusqu'après la mise en ligne." },
-  { titre: "Zéro template", texte: "Chaque écran est pensé pour ton activité." },
-];
-
-export const faq = [
-  {
-    q: "Combien de temps pour être en ligne ?",
-    r: "Le délai est écrit dans le devis, module par module. Pour une app de gestion comme NexImmo, compte environ trois semaines après la signature.",
+/** Section IA, juste après le héros : un titre et une phrase concrète par démonstration (données d'exemple dans ia.tsx). */
+export const ia = {
+  accroche: "Elle relance tes impayés, répond à tes clients et remplit tes tableaux, dans les outils que tu as déjà.",
+  agents: {
+    titre: "Tu écris, c'est fait",
+    texte: "« Relance les impayés » : elle retrouve les factures en retard, envoie les messages et te dit combien il reste à encaisser.",
   },
-  {
-    q: "Je peux essayer avant de m'engager ?",
-    r: "Oui. Tu utilises ton outil avec tes vraies données pendant l'essai, puis tu décides de continuer ou non.",
+  automatisations: {
+    titre: "Ce qui se répète se fait seul",
+    texte: "Un client paie : le reçu part, la caisse se met à jour et tu reçois le point le soir. Personne n'a rien tapé.",
   },
-  {
-    q: "Comment se passe le paiement ?",
-    r: "En deux fois : une partie à la signature, le solde à la livraison. Par Wave, Orange Money, virement ou espèces, toujours contre reçu.",
+  mcp: {
+    titre: "MCP : demande-le à Claude",
+    texte: "Tu demandes à Claude de créer une facture, et elle apparaît dans ton logiciel. MCP, c'est la prise qui relie les deux.",
   },
-  { q: "Mes données m'appartiennent ?", r: "Oui. Tu peux les récupérer en Excel à tout moment, y compris si tu arrêtes." },
-  {
-    q: "Et après la mise en ligne ?",
-    r: "On héberge, on sauvegarde, on corrige et on répond sur WhatsApp. Les petits réglages sont inclus, les nouvelles fonctions passent par un devis.",
+  clients: {
+    titre: "Un assistant qui répond à tes clients",
+    texte: "À 22 h, un client demande tes horaires et veut réserver : il a sa réponse tout de suite, et toi la réservation.",
   },
-  { q: "Vous travaillez hors de Dakar ?", r: "Oui. Les appels et les démos se font en ligne, partout au Sénégal et ailleurs." },
-];
+  documents: {
+    titre: "Des documents lus pour toi",
+    texte: "Tu déposes un contrat : le loyer, les dates et la caution se remplissent tout seuls.",
+  },
+};

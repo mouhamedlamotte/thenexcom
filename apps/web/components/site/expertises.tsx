@@ -1,124 +1,169 @@
-"use client";
+/* eslint-disable @next/next/no-img-element */
+import { adresses, expertises, type Expertise } from "@/lib/content";
 
-import { useEffect, useRef, useState } from "react";
-import { expertises, type Expertise } from "@/lib/content";
+const IMG = "/img/expertises";
 
-/** Le visuel dessiné de chaque expertise (décoratif). */
-function Visuel({ type, cl = "" }: { type: Expertise["visuel"]; cl?: string }) {
-  switch (type) {
-    case "site":
+const Img = ({ src, cl }: { src: string; cl?: string }) => <img className={cl} src={src} alt="" loading="lazy" />;
+
+/**
+ * Le visuel de chaque expertise (décoratif) : de vrais écrans quand ils existent, des exemples sinon.
+ * Tout est positionné en cqw pour garder la même composition à toutes les largeurs.
+ */
+function Contenu({ id }: { id: Expertise["id"] }) {
+  switch (id) {
+    case "mobile":
       return (
-        <div className={`visuel ${cl}`} aria-hidden>
-          <div className="v-fen">
-            <div className="barre-f">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="in">
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".16em", color: "#3A4690" }}>
-                TON ACTIVITÉ · DAKAR
-              </span>
-              <span className="gros">
-                Ton site, <em>enfin</em> à ton image.
-              </span>
-              <span className="l" style={{ width: "80%" }} />
-              <span className="l" style={{ width: "60%" }} />
-              <span className="bt">Écrire sur WhatsApp</span>
-            </div>
+        <>
+          <Img cl="tel-g" src={`${IMG}/alpigo-options.webp`} />
+          <Img cl="tel-d" src={`${IMG}/alpigo-livreur.webp`} />
+          <div className="tel-c">
+            <Img src={`${IMG}/alpigo-suivi.webp`} />
+            {/* le livreur suit le trajet de la capture, du restaurant à la maison */}
+            <svg viewBox="0 0 480 1040" className="livreur">
+              <circle r="13">
+                <animateMotion dur="6s" repeatCount="indefinite" path="M295 512L227 594L186 569L292 305L209 262L169 164L202 150L222 185" />
+              </circle>
+            </svg>
           </div>
-        </div>
+          <p className="notif">Ta commande est en route</p>
+        </>
       );
     case "logiciel":
       return (
-        <div className={`visuel v-img ${cl}`} aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/dashboard.webp" alt="" />
+        <>
+          <Img cl="lg-dash" src="/img/dashboard.webp" />
+          <Img cl="lg-tel" src="/img/ecran-caisse.webp" />
+          <p className="notif">+ 5 000 F · Coupe et barbe</p>
+        </>
+      );
+    case "web":
+      return (
+        <div className="web-fen">
+          <div className="web-barre">
+            <i />
+            <i />
+            <i />
+            <span>salonify.sn</span>
+          </div>
+          <div className="web-vue">
+            <Img src={`${IMG}/salonify-site.webp`} />
+          </div>
         </div>
       );
     case "paiement":
       return (
-        <div className={`visuel v-pay ${cl}`} aria-hidden>
-          <div className="tel">
-            <div className="ecran">
-              <span style={{ color: "#3A4690" }}>Payer avec</span>
-              <span className="opt on">
-                Wave <span>●</span>
-              </span>
-              <span className="opt">Orange Money</span>
-              <span className="opt">Carte</span>
-              <span className="bul">Rappel : votre loyer de décembre est attendu le 5.</span>
-            </div>
+        <>
+          <Img cl="py-fond" src="/img/portfolio/nexpay-tableau.webp" />
+          <div className="py-recu">
+            <i />
+            <span>
+              <b>+ 25 000 F reçus</b>
+              <small>Wave · commande 1042 · à l&apos;instant</small>
+            </span>
           </div>
-        </div>
+          <span className="py-fleche">↓</span>
+          <div className="py-msg">
+            <small>WHATSAPP · ENVOYÉ SEUL</small>
+            Merci Aïda ! Votre paiement de 25 000 F est bien reçu. Voici votre reçu.
+          </div>
+        </>
       );
     case "design":
       return (
-        <div className={`visuel v-design ${cl}`} aria-hidden>
-          <span className="sw" style={{ background: "#0C1029", color: "#C9CFEA", border: "1px solid #232C66" }}>
-            Nuit
-          </span>
-          <span className="sw" style={{ background: "#F2604A", color: "#0C1029" }}>
-            Corail
-          </span>
-          <span className="sw" style={{ background: "#1F2A6B", color: "#EEF1F8" }}>
-            Indigo
-          </span>
-          <span className="sw" style={{ background: "#EEF1F8", color: "#0C1029" }}>
-            Craie
-          </span>
-          <span className="typo">
+        <div className="ds">
+          <div className="ds-logo">
+            <Img src={`${IMG}/salonify-mark.png`} />
+            <span>
+              alonify<i>.</i>
+            </span>
+          </div>
+          {/* la maquette filaire est balayée et devient l'écran réel, en boucle */}
+          <div className="ds-scene">
+            <small>De la maquette à l&apos;écran</small>
+            <div className="ds-bascule">
+              <div className="fil">
+                <i className="t" />
+                <i className="g" />
+                <i className="l" />
+                <i className="l" />
+                <i className="l" />
+                <i className="b" />
+              </div>
+              <div className="ds-reel">
+                <Img src="/img/ecran-caisse.webp" />
+              </div>
+              <span className="ds-barre" />
+            </div>
+          </div>
+          <div className="ds-couleurs">
+            {["#D95826", "#0F0F0F", "#F8F6F0", "#1C1C1C"].map((c) => (
+              <span key={c} style={{ background: c, color: c === "#F8F6F0" || c === "#D95826" ? "#0F0F0F" : "#F0F0F0" }}>
+                {c}
+              </span>
+            ))}
+          </div>
+          <div className="ds-typo">
             <b>Aa</b>
-            <em>Aa</em>
-            <span style={{ fontSize: 12, color: "#3A4690" }}>Instrument Sans · Serif</span>
-          </span>
+            <span>
+              Fraunces
+              <br />
+              <em>DM Sans</em>
+            </span>
+          </div>
         </div>
       );
     case "suivi":
       return (
-        <div className={`visuel v-suivi ${cl}`} aria-hidden>
-          <div className="lg">
-            <span>salonify.sn</span>
-            <span className="ok">En ligne</span>
-          </div>
-          <div className="lg">
-            <span>Sauvegarde de cette nuit</span>
-            <span className="ok">Faite</span>
-          </div>
-          <div className="lg">
-            <span>Certificat HTTPS</span>
-            <span className="ok">Valide</span>
-          </div>
-          <div className="lg">
-            <span>Assistance WhatsApp</span>
-            <span style={{ color: "#C9CFEA", fontSize: 13 }}>répond en journée</span>
-          </div>
+        <div className="jr">
+          <small>UNE JOURNÉE DE SUIVI</small>
+          {[
+            ["02:00", "Sauvegarde de la nuit", "faite"],
+            ["07:12", "Certificat HTTPS", "renouvelé"],
+            ["09:40", "Ta question sur WhatsApp", "répondue"],
+            ["11:05", "Correction demandée", "en ligne"],
+            ["16:00", "Formation de l'équipe", "prévue"],
+          ].map(([heure, quoi, etat]) => (
+            <div key={heure}>
+              <time>{heure}</time>
+              <span>{quoi}</span>
+              <b className={etat === "prévue" ? "bientot" : undefined}>{etat}</b>
+            </div>
+          ))}
         </div>
       );
   }
 }
 
-/**
- * Les expertises, pilotées par le défilement : la liste défile normalement, le bloc au centre de l'écran s'allume
- * et son visuel s'affiche dans le panneau collé à droite. Sur téléphone, chaque visuel est sous son bloc.
- */
+const LIENS: Partial<Record<Expertise["id"], keyof typeof adresses>> = {
+  mobile: "alpigo",
+  logiciel: "salonify",
+  web: "salonify",
+  paiement: "nexpay",
+  design: "salonify",
+};
+
+/** Le visuel : quand il montre une application, il y mène (cadre pointillé au survol). */
+function Visuel({ id }: { id: Expertise["id"] }) {
+  const cle = LIENS[id];
+  const dedans = (
+    <div className="vis-in" aria-hidden>
+      <Contenu id={id} />
+    </div>
+  );
+  if (!cle) return <div className={`vis vis-${id}`}>{dedans}</div>;
+  const a = adresses[cle];
+  return (
+    <a className={`vis vis-${id} ouvrir`} href={a.href} target="_blank" rel="noopener" aria-label={`Ouvrir ${a.nom}`}>
+      {dedans}
+      <span className="ouvrir-nom" aria-hidden>
+        {a.nom} »
+      </span>
+    </a>
+  );
+}
+
+/** Les expertises : des rangées alternées, chaque visuel en grand, rien d'épinglé. */
 export function Expertises() {
-  const [actif, setActif] = useState(0);
-  const blocs = useRef<(HTMLLIElement | null)[]>([]);
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entrees) => {
-        for (const e of entrees) {
-          if (e.isIntersecting) setActif(Number((e.target as HTMLElement).dataset.i));
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    blocs.current.forEach((b) => b && obs.observe(b));
-    return () => obs.disconnect();
-  }, []);
-
   return (
     <section id="expertises" className="expertises" data-titre="Expertises">
       <div className="c">
@@ -126,47 +171,23 @@ export function Expertises() {
           <div>
             <p className="ey">Nos expertises</p>
             <h2 className="titre-sec">
-              Tout ce qu&apos;il faut pour passer ton activité <em className="s">en ligne.</em>
+              Ce qu&apos;on sait faire, <em className="s">écran à l&apos;appui.</em>
             </h2>
           </div>
           <p className="intro">Du design à la mise en ligne, puis le suivi. Une seule expertise, ou tout le chemin.</p>
         </div>
-        <div className="exp-scroll">
-          <ol className="exp-blocs">
-            {expertises.map((e, i) => (
-              <li
-                key={e.id}
-                ref={(el) => {
-                  blocs.current[i] = el;
-                }}
-                data-i={i}
-                className={`exp-bloc${actif === i ? " on" : ""}`}
-              >
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="nom">{e.nom}</h3>
+        <div className="exp-rangs">
+          {expertises.map((e) => (
+            <article key={e.id} className="exp-rang">
+              <div className="exp-texte">
+                <p className="etiq">{e.etiquette}</p>
+                <h3>{e.titre}</h3>
                 <p>{e.texte}</p>
-                <ul className="livrables">
-                  {e.livrables.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-                <Visuel type={e.visuel} cl="exp-visuel-mobile" />
-              </li>
-            ))}
-          </ol>
-          <div className="exp-colle" aria-hidden>
-            <div className="exp-scene">
-              {expertises.map((e, i) => (
-                <Visuel key={e.id} type={e.visuel} cl={actif === i ? "on" : ""} />
-              ))}
-            </div>
-            <div className="exp-progres">
-              <span>
-                {String(actif + 1).padStart(2, "0")} / {String(expertises.length).padStart(2, "0")}
-              </span>
-              <i style={{ "--p": (actif + 1) / expertises.length } as React.CSSProperties} />
-            </div>
-          </div>
+                <p className="mots">{e.mots}</p>
+              </div>
+              <Visuel id={e.id} />
+            </article>
+          ))}
         </div>
       </div>
     </section>

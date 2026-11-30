@@ -20,19 +20,15 @@ export function Derriere() {
           <div className="derriere-texte">
             <p className="ey">Qui est derrière</p>
             <h2 className="titre-sec">
-              Un développeur qui décroche, <em className="s">pas un standard.</em>
+              {site.legal.owner}, <em className="s">développeur.</em>
             </h2>
             <p className="txt">
-              nexcom, c&apos;est {site.legal.owner}, développeur à Dakar. C&apos;est lui qui prend ton premier appel,
-              dessine ton produit et le code, comme Salonify et NexImmo.
+              Full stack à Dakar. Applications web et mobiles, un bagage en data, et de l&apos;IA branchée sur les outils.
+              Ses projets et son parcours sont dans son portfolio.
             </p>
-            <div className="sign">
-              <b>{site.legal.owner}</b>
-              <span>Fondateur · développeur</span>
-              <Link className="lien-p" href="/@mouhamedlamotte">
-                Son portfolio
-              </Link>
-            </div>
+            <Link className="btn btn-verre derriere-lien" href="/@mouhamedlamotte">
+              Voir le portfolio
+            </Link>
           </div>
         </div>
       </div>
