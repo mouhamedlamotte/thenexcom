@@ -122,6 +122,14 @@ export const projets: Record<Projet["id"], Projet> = {
 /** Section IA, juste après le héros : un titre et une phrase concrète par démonstration (données d'exemple dans ia.tsx). */
 export const ia = {
   accroche: "Elle relance tes impayés, répond à tes clients et remplit tes tableaux, dans les outils que tu as déjà.",
+  /** Le schéma sur téléphone : les cinq usages branchés sur « ton produit ». */
+  resume: [
+    { id: "agents", nom: "Agents IA", texte: "Relancent tes impayés" },
+    { id: "automatisations", nom: "Automatisations", texte: "Le reçu part au paiement" },
+    { id: "mcp", nom: "MCP", texte: "Claude crée tes factures" },
+    { id: "clients", nom: "Assistant client", texte: "Répond même à 22 h" },
+    { id: "documents", nom: "Documents", texte: "Lit tes contrats" },
+  ],
   agents: {
     titre: "Tu écris, c'est fait",
     texte: "« Relance les impayés » : elle retrouve les factures en retard, envoie les messages et te dit combien il reste à encaisser.",

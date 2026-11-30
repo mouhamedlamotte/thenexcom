@@ -1,6 +1,6 @@
 import { ia } from "@/lib/content";
 import { Chat } from "./ia-chat";
-import { IaGlisse } from "./ia-glisse";
+import { IaResume } from "./ia-resume";
 
 /* Données d'exemple des démonstrations (fictives). Les outils MCP sont ceux d'une vraie application de facturation. */
 const OUTILS = [
@@ -69,6 +69,8 @@ export function Ia() {
             <a href="#ia-documents">documents</a>
           </nav>
         </header>
+
+        <IaResume />
 
         <div className="ia-demos">
           <article id="ia-agents" className="ia-demo">
@@ -218,7 +220,6 @@ export function Ia() {
             </div>
           </article>
         </div>
-        <IaGlisse />
       </div>
     </section>
   );
