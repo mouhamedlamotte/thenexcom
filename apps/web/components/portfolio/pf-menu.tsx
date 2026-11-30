@@ -113,8 +113,8 @@ export function PfMenu() {
                 </a>
               ))}
             </nav>
-            <a className={cl("btn btn-cor btn-petit")} href="#contact">
-              M&apos;écrire
+            <a className={cl("btn btn-cor btn-petit")} href={portfolio.cv} target="_blank" rel="noopener">
+              Mon CV
             </a>
           </div>
 
@@ -155,8 +155,8 @@ export function PfMenu() {
                 {sec.titre}
               </a>
             ))}
-            <a className={cl("btn btn-cor")} href={`mailto:${portfolio.email}`} onClick={fermer}>
-              M&apos;écrire
+            <a className={cl("btn btn-cor")} href={portfolio.cv} target="_blank" rel="noopener" onClick={fermer}>
+              Mon CV
             </a>
           </nav>
         </div>

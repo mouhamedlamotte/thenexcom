@@ -38,7 +38,7 @@ export default function PortfolioPage() {
     jobTitle: "Développeur full stack",
     url: `${site.url}${portfolio.chemin}`,
     address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
-    sameAs: portfolio.reseaux.map((r) => r.href),
+    sameAs: portfolio.reseaux.filter((r) => r.href.startsWith("http")).map((r) => r.href),
   };
 
   return (
@@ -96,10 +96,10 @@ export default function PortfolioPage() {
                 On travaille <em>ensemble ?</em>
               </h2>
               <div className={cl("actions")}>
-                <a className={cl("btn btn-cor")} href={`mailto:${portfolio.email}`}>
-                  M&apos;écrire
+                <a className={cl("btn btn-cor")} href={portfolio.cv} target="_blank" rel="noopener">
+                  Mon CV
                 </a>
-                <a className={cl("btn btn-verre")} href={portfolio.reseaux[1].href} target="_blank" rel="noopener">
+                <a className={cl("btn btn-verre")} href={portfolio.reseaux.find((r) => r.nom === "LinkedIn")?.href} target="_blank" rel="noopener">
                   LinkedIn
                 </a>
               </div>

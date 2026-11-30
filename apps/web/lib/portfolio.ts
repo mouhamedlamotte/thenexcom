@@ -11,7 +11,10 @@ export const portfolio = {
   nom: "Mouhamed Lamotte",
   pseudo: "undefined.dev",
   email: "mouhamedlamotte.dev@gmail.com",
+  /** Le CV en PDF (public/cv) : remplacer le fichier pour le mettre à jour. */
+  cv: "/cv/CV-Mouhameth-Lamotte.pdf",
   reseaux: [
+    { nom: "E-mail", label: "mouhamedlamotte.dev@gmail.com", href: "mailto:mouhamedlamotte.dev@gmail.com" },
     { nom: "GitHub", label: "mouhamedlamotte", href: "https://github.com/mouhamedlamotte" },
     { nom: "LinkedIn", label: "Mouhamed Lamotte", href: "https://www.linkedin.com/in/mouhamed-baba-lamotte-876291252/" },
     { nom: "X", label: "@undefinedxdev", href: "https://x.com/undefinedxdev" },

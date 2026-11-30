@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { portfolio } from "@/lib/portfolio";
 import { cl } from "./outils";
 
 type Boite = { x: number; y: number; w: number; h: number };
@@ -79,8 +80,8 @@ export function PfHeros() {
               <a className={cl("btn btn-cor")} href="#projets">
                 Voir mes projets
               </a>
-              <a className={cl("btn btn-verre")} href="#contact">
-                Me contacter
+              <a className={cl("btn btn-verre")} href={portfolio.cv} target="_blank" rel="noopener">
+                Mon CV
               </a>
             </div>
           </div>
