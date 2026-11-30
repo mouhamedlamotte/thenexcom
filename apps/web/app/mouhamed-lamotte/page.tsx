@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PfAnim } from "@/components/portfolio/pf-anim";
 import { PfAutres } from "@/components/portfolio/pf-autres";
 import { PfHeros } from "@/components/portfolio/pf-heros";
+import { PfIa } from "@/components/portfolio/pf-ia";
 import { PfMenu } from "@/components/portfolio/pf-menu";
 import { PfParcours } from "@/components/portfolio/pf-parcours";
 import { PfProjets } from "@/components/portfolio/pf-projets";
@@ -11,7 +10,7 @@ import { portfolio, stack } from "@/lib/portfolio";
 import { site } from "@/lib/site";
 
 const description =
-  "Mouhamed Lamotte, développeur à Dakar et fondateur de The Nexcom. Salonify, NexImmo, Nexpay, et le reste de mes projets.";
+  "Mouhamed Lamotte, développeur full stack à Dakar : web, mobile, data et IA. IA, data, Salonify, NexImmo, Nexpay et mes autres projets.";
 
 export const metadata: Metadata = {
   title: { absolute: "Mouhamed Lamotte — développeur à Dakar" },
@@ -36,16 +35,14 @@ export default function PortfolioPage() {
     "@type": "Person",
     name: portfolio.nom,
     alternateName: portfolio.pseudo,
-    jobTitle: "Développeur, fondateur de The Nexcom",
+    jobTitle: "Développeur full stack",
     url: `${site.url}${portfolio.chemin}`,
     address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
-    worksFor: { "@type": "Organization", name: site.name, url: site.url },
     sameAs: portfolio.reseaux.map((r) => r.href),
   };
 
   return (
     <div id="pf" className={cl("pf")}>
-      <PfAnim cible="pf" />
       <PfMenu />
       <main>
         <PfHeros />
@@ -53,21 +50,17 @@ export default function PortfolioPage() {
         <section className={cl("phrase")} data-titre="Accueil">
           <div className={cl("c phrase-grille")}>
             <p className={cl("d")}>
-              Je construis des outils qu&apos;on utilise <em>pour de vrai.</em>
+              Je développe des applications
+              <br />
+              <em>web et mobiles.</em>
             </p>
             <div className={cl("phrase-txt")}>
-              <p>
-                J&apos;aime ce qui se passe derrière l&apos;écran : les API, les bases de données, les pipelines. Et ce qui
-                se passe devant : un outil assez simple pour qu&apos;on n&apos;ait plus besoin du cahier.
-              </p>
-              <p>
-                Formé à Sonatel Academy, passé par la data chez Sonatel et Jolof Mobility, aujourd&apos;hui à mon compte
-                avec The Nexcom.
-              </p>
+              <p>Du serveur à l&apos;écran, jusqu&apos;à la mise en ligne.</p>
             </div>
           </div>
         </section>
 
+        <PfIa />
         <PfProjets />
         <PfAutres />
 
@@ -100,14 +93,14 @@ export default function PortfolioPage() {
           <div className={cl("c contact-grille")}>
             <div>
               <h2 className={cl("d")}>
-                Un projet ? <em>Ça passe par nexcom.</em>
+                On travaille <em>ensemble ?</em>
               </h2>
               <div className={cl("actions")}>
-                <Link className={cl("btn btn-cor")} href="/">
-                  Aller sur nexcom
-                </Link>
-                <a className={cl("btn btn-verre")} href={`mailto:${portfolio.email}`}>
+                <a className={cl("btn btn-cor")} href={`mailto:${portfolio.email}`}>
                   M&apos;écrire
+                </a>
+                <a className={cl("btn btn-verre")} href={portfolio.reseaux[1].href} target="_blank" rel="noopener">
+                  LinkedIn
                 </a>
               </div>
             </div>
@@ -127,7 +120,7 @@ export default function PortfolioPage() {
           <span>
             {portfolio.nom} · {portfolio.pseudo}
           </span>
-          <Link href="/">The Nexcom · Dakar</Link>
+          <span>Dakar, Sénégal</span>
         </div>
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

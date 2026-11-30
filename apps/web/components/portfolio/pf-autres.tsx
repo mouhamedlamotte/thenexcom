@@ -1,28 +1,12 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { autresProjets } from "@/lib/portfolio";
+import Image from "next/image";
+import { autresProjets, encoreProjets } from "@/lib/portfolio";
 import { cl } from "./outils";
 
-/** « Et tout le reste » : un index des autres projets ; sur ordinateur, l'écran du projet suit la souris. */
+/**
+ * « Et tout le reste » en bento, comme les réalisations de nexcom : un fond par projet, le nom en grand,
+ * la capture qui déborde. Un clic sur la case ouvre le premier lien.
+ */
 export function PfAutres() {
-  const apercu = useRef<HTMLImageElement>(null);
-  const [src, setSrc] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!src || !window.matchMedia("(hover: hover)").matches) return;
-    const img = apercu.current;
-    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const suit = (e: PointerEvent) => {
-      if (!img) return;
-      const x = Math.min(e.clientX + 28, window.innerWidth - 340);
-      const y = Math.max(20, Math.min(e.clientY - 90, window.innerHeight - img.offsetHeight - 20));
-      img.style.transform = `translate(${x}px, ${y}px)${reduit ? "" : " rotate(-2deg)"}`;
-    };
-    window.addEventListener("pointermove", suit, { passive: true });
-    return () => window.removeEventListener("pointermove", suit);
-  }, [src]);
-
   return (
     <section id="autres" className={cl("autres")} data-titre="Autres projets">
       <div className={cl("c")}>
@@ -30,30 +14,48 @@ export function PfAutres() {
           <h2 className={cl("d titre-sec")}>
             Et tout <em>le reste.</em>
           </h2>
-          <p>De l&apos;open source, des projets de cours, des intégrations. Passe la souris pour voir l&apos;écran.</p>
+          <p>De l&apos;open source et des projets de cours.</p>
         </div>
-        <ul className={cl("index")}>
-          {autresProjets.map((p) => (
-            <li
-              key={p.nom}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setSrc(p.image ?? null)}
-              onPointerLeave={() => setSrc(null)}
-            >
-              <span className={cl("an")}>{p.annee}</span>
-              <span className={cl("nom-p")}>{p.nom}</span>
-              <span className={cl("quoi")}>{p.quoi}</span>
-              <span className={cl("liens-p")}>
-                {p.liens.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener">
-                    {l.texte}
-                  </a>
-                ))}
-              </span>
+        <ul className={cl("bento")}>
+          {autresProjets.map((p) => {
+            const [premier] = p.liens;
+            const teintes = { "--fond": p.fond, "--accent": p.accent, "--encre-case": p.encre } as React.CSSProperties;
+            return (
+              <li key={p.nom} className={cl("bt", `bt-${p.largeur}`, premier && "bt-ouvre")} style={teintes}>
+                {premier && (
+                  <a className={cl("bt-lien")} href={premier.href} target="_blank" rel="noopener" aria-label={`${p.nom} : ${premier.texte}`} />
+                )}
+                <div className={cl("bt-haut")}>
+                  <p className={cl("bt-meta")}>{p.meta}</p>
+                  <h3>{p.nom}</h3>
+                  <p>{p.quoi}</p>
+                  {p.liens.length > 0 && (
+                    <span className={cl("bt-liens")}>
+                      {p.liens.map((l) => (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener">
+                          {l.texte}
+                        </a>
+                      ))}
+                    </span>
+                  )}
+                </div>
+                <div className={cl("bt-image")}>
+                  <Image src={p.image} alt="" width={900} height={506} sizes="(min-width: 900px) 700px, 92vw" />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <ul className={cl("encore")}>
+          {encoreProjets.map((p) => (
+            <li key={p.nom}>
+              <a href={p.href} target="_blank" rel="noopener">
+                <b>{p.nom}</b>
+                <span>{p.quoi}</span>
+              </a>
             </li>
           ))}
         </ul>
-        {/* eslint-disable-next-line @next/next/no-img-element -- aperçu décoratif qui change de source au survol */}
-        <img ref={apercu} className={cl("apercu", src && "on")} src={src ?? undefined} alt="" aria-hidden />
       </div>
     </section>
   );

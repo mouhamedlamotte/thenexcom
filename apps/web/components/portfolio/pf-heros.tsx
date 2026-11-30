@@ -73,7 +73,7 @@ export function PfHeros() {
               </span>
             </h1>
             <p className={cl("role apparait")} style={{ "--d": "600ms" } as React.CSSProperties}>
-              Développeur à Dakar. Fondateur de <em className={cl("s")}>The Nexcom.</em>
+              Développeur full stack à Dakar. Web, mobile, <em className={cl("s")}>data et IA.</em>
             </p>
             <div className={cl("actions apparait")} style={{ "--d": "750ms" } as React.CSSProperties}>
               <a className={cl("btn btn-cor")} href="#projets">
@@ -90,7 +90,7 @@ export function PfHeros() {
               alt="Illustration de Mouhamed Lamotte, avec des annotations de construction sur ses vêtements"
               width={900}
               height={1125}
-              sizes="(min-width: 900px) 420px, 70vw"
+              sizes="(min-width: 900px) 420px, 160vw"
               priority
             />
           </figure>

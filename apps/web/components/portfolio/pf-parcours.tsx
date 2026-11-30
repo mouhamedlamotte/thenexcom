@@ -1,15 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { parcours } from "@/lib/portfolio";
-import { Chevrons, cl } from "./outils";
-
-const deux = (n: number) => String(n).padStart(2, "0");
+import { parcours, portfolio } from "@/lib/portfolio";
+import { cl } from "./outils";
 
 /**
  * Le parcours en vraie timeline, sans rien épingler : la liste défile, la ligne corail se remplit au fil
- * du défilement, chaque étape s'allume quand la ligne l'atteint, et la fiche collée à droite montre l'étape
- * en cours (logo, date, rôle, technos). Sur téléphone, la fiche disparaît et la liste reste lisible seule.
+ * du défilement, chaque étape s'allume quand la ligne l'atteint, et le badge collé à droite est celui de
+ * l'étape en cours. Sur téléphone, le badge disparaît et la liste reste lisible seule.
  */
 export function PfParcours() {
   const liste = useRef<HTMLOListElement>(null);
@@ -72,7 +71,7 @@ export function PfParcours() {
     <section id="parcours" className={cl("parcours")} data-titre="Parcours">
       <div className={cl("c")}>
         <h2 className={cl("d titre-sec")}>
-          Les <em>versions</em> de moi.
+          Mon <em>parcours.</em>
         </h2>
         <div className={cl("tl")}>
           <div className={cl("tl-gauche")}>
@@ -93,28 +92,51 @@ export function PfParcours() {
             </ol>
           </div>
           <aside className={cl("tl-panneau")} aria-hidden>
-            <div className={cl("tl-carte", chg && "chg")}>
-              <div className={cl("tl-haut")}>
-                <span className={cl("tl-logo", !e.logo && "marque")}>
-                  {e.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- petit logo qui change avec l'étape
-                    <img src={e.logo} alt="" />
-                  ) : (
-                    <Chevrons />
-                  )}
-                </span>
-                <span className={cl("tl-type")}>{e.type}</span>
-              </div>
-              <p className={cl("tl-quand")}>{e.quand}</p>
-              <p className={cl("tl-qui")}>{e.qui}</p>
-              <p className={cl("tl-role")}>{e.role}</p>
-              <p className={cl("tl-tech")}>{e.tech}</p>
-              <div className={cl("tl-compteur")}>
-                <span>{deux(actif + 1)}</span>
-                <i>
-                  <b style={{ transform: `scaleX(${(actif + 1) / parcours.length})` }} />
-                </i>
-                <span>{deux(parcours.length)}</span>
+            {/* un seul badge, qui reste pendu : seuls son contenu et ses couleurs changent avec l'étape */}
+            <div className={cl("badge-zone", chg && "chg")}>
+              <div className={cl("badge")} style={{ "--fond": e.fond, "--cordon": e.cordon } as React.CSSProperties}>
+                <div className={cl("badge-cordon")}>
+                  <span>» » »</span>
+                </div>
+                <i className={cl("badge-pince")} />
+                <div className={cl("badge-corps")}>
+                  <div className={cl("badge-tete")}>
+                    <span className={cl("badge-logo")}>
+                      {e.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- petit logo qui change avec l'étape
+                        <img src={e.logo} alt="" />
+                      ) : (
+                        e.qui
+                          .split(" ")
+                          .slice(0, 2)
+                          .map((m) => m[0])
+                          .join("")
+                      )}
+                    </span>
+                    <span className={cl("badge-an")}>{e.an}</span>
+                  </div>
+                  <div className={cl("badge-photo")}>
+                    <Image src="/img/personnage.webp" alt="" width={900} height={1125} sizes="320px" />
+                  </div>
+                  <p className={cl("badge-nom")}>{portfolio.nom}</p>
+                  <p className={cl("badge-role")}>{e.role}</p>
+                  <p className={cl("badge-ou")}>
+                    {e.qui} · {e.date}
+                  </p>
+                  <ul className={cl("badge-tech")}>
+                    {e.tech
+                      .split(" · ")
+                      .filter(Boolean)
+                      .slice(0, 5)
+                      .map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                  </ul>
+                  <div className={cl("badge-pied")}>
+                    <i />
+                    <span>{e.type}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </aside>

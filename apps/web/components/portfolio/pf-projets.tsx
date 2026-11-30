@@ -5,20 +5,20 @@ import { useEffect, useRef } from "react";
 import { Chevrons, cl } from "./outils";
 
 /**
- * Les trois projets mis en avant : Salonify (le produit), NexImmo (le sur-mesure) et Nexpay (l'open source).
- * Chaque projet entre une fois quand il arrive à l'écran (l'écran se dévoile, le texte monte),
- * puis l'écran s'incline un peu sous la souris.
+ * Les projets mis en avant : Salonify (le produit), NexImmo (le sur-mesure), AlpiGo (en freelance) et Nexpay
+ * (l'open source). Écran à gauche, puis à droite, en alternance.
+ * Rien n'apparaît au défilement ; l'écran s'incline seulement un peu sous la souris.
  */
 export function PfProjets() {
   return (
     <section id="projets" className={cl("projets")} data-titre="Projets">
       <div className={cl("c")}>
         <h2 className={cl("d titre-sec")}>
-          Trois produits, <em>trois histoires.</em>
+          Mes <em>projets.</em>
         </h2>
 
         <Projet>
-          <div className={cl("cadre")}>
+          <Fenetre href="https://salonify.sn" adresse="salonify.sn">
             <Image
               src="/img/dashboard.webp"
               alt="Tableau de bord web de Salonify : revenus du mois, modes de paiement, prestations et classement de l'équipe"
@@ -26,7 +26,7 @@ export function PfProjets() {
               height={788}
               sizes="(min-width: 900px) 720px, 92vw"
             />
-          </div>
+          </Fenetre>
           <Image
             className={cl("tel-sur")}
             src="/img/ecran-caisse.webp"
@@ -37,7 +37,7 @@ export function PfProjets() {
           />
           <>
             <p className={cl("meta")} style={k(0)}>
-              The Nexcom · SaaS · 2026 · en ligne
+              SaaS · 2026 · en ligne
             </p>
             <h3 className={cl("d")} style={k(1)}>
               Salonify
@@ -58,7 +58,7 @@ export function PfProjets() {
         </Projet>
 
         <Projet inverse>
-          <div className={cl("cadre")}>
+          <Fenetre href="https://neximmo.thenexcom.com" adresse="neximmo.thenexcom.com">
             <Image
               src="/img/portfolio/neximmo.webp"
               alt="Tableau de bord NexImmo : encaissé du mois, loyers en retard, logements occupés, encaissements sur 12 mois"
@@ -66,18 +66,8 @@ export function PfProjets() {
               height={900}
               sizes="(min-width: 900px) 720px, 92vw"
             />
-          </div>
-          <div className={cl("tel-imm")} aria-hidden>
-            <div className={cl("ec")}>
-              <div className={cl("bar")}>Rappels · automatique</div>
-              <div className={cl("msgs")}>
-                <span className={cl("m1")}>
-                  Bonjour M. Diallo, le loyer de la Ch 3 est attendu. Vous pouvez payer par Wave.
-                </span>
-                <span className={cl("m2")}>C&apos;est envoyé !</span>
-              </div>
-            </div>
-          </div>
+          </Fenetre>
+          {null}
           <>
             <span className={cl("sur-mesure")} style={k(0)}>
               <Chevrons />
@@ -97,13 +87,60 @@ export function PfProjets() {
               <li>Son fichier Excel repris tel quel</li>
             </ul>
             <p className={cl("meta")} style={k(4)}>
-              The Nexcom · gestion locative · en essai
+              Gestion locative · sur mesure
             </p>
+            <a className={cl("lien")} href="https://neximmo.thenexcom.com" target="_blank" rel="noopener" style={k(5)}>
+              neximmo.thenexcom.com
+            </a>
           </>
         </Projet>
 
         <Projet>
-          <div className={cl("cadre")}>
+          <Fenetre href="https://alpigo.fr" adresse="alpigo.fr">
+            <Image
+              src="/img/portfolio/alpigo-tableau.webp"
+              alt="Tableau de bord restaurant d'AlpiGo : commandes, chiffre d'affaires, panier moyen"
+              width={1600}
+              height={900}
+              sizes="(min-width: 900px) 720px, 92vw"
+            />
+          </Fenetre>
+          <Image
+            className={cl("tel-sur")}
+            src="/img/expertises/alpigo-suivi.webp"
+            alt="Suivi d'une livraison sur la carte dans l'app AlpiGo"
+            width={480}
+            height={1040}
+            sizes="180px"
+          />
+          <>
+            <p className={cl("meta")} style={k(0)}>
+              Freelance · app pour un client
+            </p>
+            <h3 className={cl("d")} style={k(1)}>
+              AlpiGo
+            </h3>
+            <p className={cl("txt")} style={k(2)}>
+              Une marketplace de livraison de repas : applications client et livreur, back-offices web.
+            </p>
+            <ul className={cl("precis")} style={k(3)}>
+              <li>Paiement Stripe</li>
+              <li>Attribution des livreurs</li>
+              <li>Géorepérage</li>
+            </ul>
+            <div className={cl("puces")} style={k(4)}>
+              {["Flutter", "Next.js", "NestJS", "PostgreSQL", "Redis", "Terraform"].map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+            <a className={cl("lien")} href="https://alpigo.fr" target="_blank" rel="noopener" style={k(5)}>
+              alpigo.fr
+            </a>
+          </>
+        </Projet>
+
+        <Projet inverse>
+          <Fenetre href="https://nexpay.thenexcom.com" adresse="nexpay.thenexcom.com">
             <Image
               src="/img/portfolio/nexpay-tableau.webp"
               alt="Maquette du tableau de bord Nexpay : montants encaissés, répartition entre Wave et Orange Money, dernières transactions"
@@ -111,17 +148,8 @@ export function PfProjets() {
               height={900}
               sizes="(min-width: 900px) 720px, 92vw"
             />
-          </div>
-          <div className={cl("hook")} aria-hidden>
-            <span className={cl("hook-tete")}>
-              <i />
-              webhook
-            </span>
-            <span>
-              <b>200</b> payment.succeeded
-            </span>
-            <span className={cl("hook-pied")}>Wave · 12 500 F · 84 ms</span>
-          </div>
+          </Fenetre>
+          {null}
           <>
             <p className={cl("meta")} style={k(0)}>
               Open source · paiement mobile · 2025
@@ -146,9 +174,6 @@ export function PfProjets() {
                 Code source
               </a>
             </div>
-            <p className={cl("meta")} style={k(5)}>
-              Maquette du tableau de bord, données fictives.
-            </p>
           </>
         </Projet>
       </div>
@@ -158,37 +183,34 @@ export function PfProjets() {
 
 const k = (n: number) => ({ "--k": n }) as React.CSSProperties;
 
+/** La capture dans une fenêtre de navigateur : un clic ouvre le projet. */
+function Fenetre({ href, adresse, children }: { href: string; adresse: string; children: React.ReactNode }) {
+  return (
+    <a className={cl("cadre")} href={href} target="_blank" rel="noopener" aria-label={`Ouvrir ${adresse}`}>
+      <span className={cl("cadre-barre")} aria-hidden>
+        <i />
+        <i />
+        <i />
+        <span>{adresse}</span>
+      </span>
+      <span className={cl("cadre-ecran")}>{children}</span>
+    </a>
+  );
+}
+
 /** Un projet : enfants = [écran, élément posé dessus, infos]. */
 function Projet({ inverse = false, children }: { inverse?: boolean; children: [React.ReactNode, React.ReactNode, React.ReactNode] }) {
-  const art = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [ecran, dessus, infos] = children;
 
   useEffect(() => {
-    const el = art.current;
     const sc = scene.current;
-    if (!el || !sc) return;
-    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const vu = cl("vu");
-    let io: IntersectionObserver | undefined;
-    if (reduit || !("IntersectionObserver" in window)) el.classList.add(vu);
-    else {
-      io = new IntersectionObserver(
-        ([e]) => {
-          if (e?.isIntersecting) {
-            el.classList.add(vu);
-            io?.disconnect();
-          }
-        },
-        { threshold: 0.25 },
-      );
-      io.observe(el);
-    }
-    if (reduit) return () => io?.disconnect();
+    if (!sc) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const cadre = sc.querySelector<HTMLElement>(`.${cl("cadre")}`);
     const bouge = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !cadre || !el.classList.contains(vu)) return;
+      if (e.pointerType !== "mouse" || !cadre) return;
       const r = sc.getBoundingClientRect();
       const rx = ((e.clientX - r.left) / r.width - 0.5) * 6;
       const ry = -((e.clientY - r.top) / r.height - 0.5) * 5;
@@ -200,14 +222,13 @@ function Projet({ inverse = false, children }: { inverse?: boolean; children: [R
     sc.addEventListener("pointermove", bouge);
     sc.addEventListener("pointerleave", sort);
     return () => {
-      io?.disconnect();
       sc.removeEventListener("pointermove", bouge);
       sc.removeEventListener("pointerleave", sort);
     };
   }, []);
 
   return (
-    <article ref={art} className={cl("projet", inverse && "inverse")}>
+    <article className={cl("projet", inverse && "inverse")}>
       <div ref={scene} className={cl("scene")}>
         {ecran}
         {dessus}
