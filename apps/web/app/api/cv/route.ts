@@ -7,8 +7,8 @@ import { portfolio } from "@/lib/portfolio";
  * grâce au reply_to).
  *
  * Variables d'environnement :
- * - RESEND_API_KEY : clé Resend du domaine main.thenexcom.com (obligatoire) ;
- * - CV_FROM : expéditeur (facultatif, par défaut « Portfolio <cv@main.thenexcom.com> ») ;
+ * - RESEND_API_KEY : clé Resend du domaine mail.thenexcom.com (obligatoire) ;
+ * - CV_FROM : expéditeur (facultatif, par défaut « Portfolio <cv@mail.thenexcom.com> ») ;
  * - CV_TO : destinataire (facultatif, par défaut l'e-mail du portfolio).
  */
 
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
     method: "POST",
     headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CV_FROM ?? "Portfolio <cv@main.thenexcom.com>",
+      from: process.env.CV_FROM ?? "Portfolio <cv@mail.thenexcom.com>",
       to: [process.env.CV_TO ?? portfolio.email],
       reply_to: mail,
       subject: `Demande de CV : ${qui || mail}`,

@@ -69,7 +69,7 @@ Depuis le 30/11/2026 : le portfolio présente Mouhamed comme développeur, sans 
 
 Depuis le 01/12/2026 (maquettes : https://claude.ai/artifact/4RJuxmnxifpvdmGkf3Sk3A) :
 - Sous le nom, le titre à la LinkedIn de `portfolio.titre` (`lib/portfolio.ts`), partagé avec `/bio`.
-- **Le CV n'est plus public** (PDF retiré de `public/`). « Mon CV » ouvre une fenêtre (feuille du bas sur téléphone, piste « CV · A ») : nom facultatif + e-mail, envoyés par `app/api/cv/route.ts` via Resend à l'e-mail dev de Mouhamed, qui décide d'envoyer le CV ou non (réponse directe grâce au `reply_to`). Variables : `RESEND_API_KEY` (domaine `main.thenexcom.com`), facultatives `CV_FROM`, `CV_TO`. Composant : `components/portfolio/pf-cv.tsx`.
+- **Le CV n'est plus public** (PDF retiré de `public/`). « Mon CV » ouvre une fenêtre (feuille du bas sur téléphone, piste « CV · A ») : nom facultatif + e-mail, envoyés par `app/api/cv/route.ts` via Resend à l'e-mail dev de Mouhamed, qui décide d'envoyer le CV ou non (réponse directe grâce au `reply_to`). Variables : `RESEND_API_KEY` (domaine `mail.thenexcom.com`), facultatives `CV_FROM`, `CV_TO`. Composant : `components/portfolio/pf-cv.tsx`.
 - Parcours : **seulement les expériences**, la formation est retirée (piste « Parcours · B »).
 
 Servi sur `/@mouhamedlamotte` : la page est dans `apps/web/app/mouhamed-lamotte` et `next.config.ts` la réécrit (un dossier `@…` serait un slot de routes parallèles) ; l'ancienne adresse `/mouhamed-lamotte` redirige. Prototype : https://claude.ai/artifact/XrinjDX435ng3NYtju4m5x. Une app séparée (`apps/portfolio`, son propre domaine) reste possible plus tard.
