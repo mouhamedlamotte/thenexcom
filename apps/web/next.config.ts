@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/@mouhamedlamotte", destination: "/mouhamed-lamotte" }];
   },
   async redirects() {
-    return [{ source: "/mouhamed-lamotte", destination: "/@mouhamedlamotte", permanent: true }];
+    return [
+      { source: "/mouhamed-lamotte", destination: "/@mouhamedlamotte", permanent: true },
+      // La page de liens vit sur /bio ; /linktree y mène aussi.
+      { source: "/linktree", destination: "/bio", permanent: true },
+    ];
   },
 };
 

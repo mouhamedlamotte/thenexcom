@@ -1,0 +1,615 @@
+/*
+ * Page /bio (linktree). Maquette : claude.ai/artifact/1mqJs83EjpG1kMErxLWcFz.
+ * Téléphone d'abord : une colonne de 480px au plus. Dès 960px : le personnage en pied dans un
+ * panneau noir à gauche, les liens à droite (portfolio sur toute la largeur, nexcom et Salonify dessous).
+ */
+
+.page {
+  min-height: 100svh;
+  background: var(--l-nuit);
+  color: var(--l-craie);
+  font-family: var(--l-sans);
+  position: relative;
+  overflow: hidden;
+}
+
+.grille {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+/* lignes de construction, le long des marges */
+.grille::before,
+.grille::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: -100vh;
+  border-left: 1px dashed rgba(140, 147, 191, 0.18);
+  pointer-events: none;
+}
+.grille::before {
+  left: 16px;
+}
+.grille::after {
+  right: 16px;
+}
+
+.etiquette {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--l-ardoise);
+}
+
+/* ---------- Profil ---------- */
+.profil {
+  position: relative;
+}
+.perso {
+  display: none;
+}
+.barre {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.marque {
+  width: 26px;
+  height: 26px;
+}
+.rond {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 147, 191, 0.35);
+  background: transparent;
+  color: var(--l-craie);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.rond:hover,
+.rond:focus-visible {
+  border-color: var(--l-corail);
+  color: var(--l-corail);
+}
+
+.tete {
+  margin-top: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.avatar {
+  position: relative;
+  padding-top: 22px;
+}
+.cote {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--l-ardoise);
+}
+.cote i {
+  width: 1px;
+  height: 9px;
+  background: var(--l-ardoise);
+}
+.cote b {
+  flex: 1;
+  border-top: 1px dashed var(--l-ardoise);
+}
+.rondPhoto {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #000;
+  overflow: hidden;
+  position: relative;
+  outline: 1px dashed rgba(140, 147, 191, 0.5);
+  outline-offset: 6px;
+}
+.rondPhoto img {
+  position: absolute;
+  width: 540px;
+  height: 675px;
+  max-width: none;
+  left: -211px;
+  top: -6px;
+}
+.coteV {
+  display: none;
+}
+.note {
+  margin: 0 0 18px;
+  font-family: var(--font-reenie-beanie), cursive;
+  font-size: 27px;
+  line-height: 0.95;
+  color: var(--l-corail);
+  transform: rotate(-5deg);
+  white-space: pre-line;
+}
+
+.nom {
+  margin: 30px 0 0;
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.nom span {
+  display: block;
+  font-family: var(--l-display);
+  font-size: 58px;
+}
+.nom em {
+  display: block;
+  font-family: var(--l-serif);
+  font-weight: 400;
+  font-size: 68px;
+  color: var(--l-corail);
+}
+.titrePro {
+  margin: 20px 0 0;
+  font-family: var(--l-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.4;
+  max-width: 350px;
+}
+/* une partie ne se coupe jamais ; le « | » reste en fin de ligne */
+.partieTitre {
+  white-space: nowrap;
+}
+.barreTitre {
+  color: var(--l-corail);
+}
+.lieu {
+  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reseaux {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.reseaux .rond {
+  width: 52px;
+  height: 52px;
+}
+
+/* ---------- Liens ---------- */
+.liens {
+  margin-top: 44px;
+}
+.titreLiens {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.titreLiens::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed rgba(140, 147, 191, 0.4);
+}
+.cartes {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.carte {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  color: var(--l-craie);
+  text-decoration: none;
+  outline: 1.5px dashed transparent;
+  outline-offset: 5px;
+  transition: outline-color 0.2s;
+}
+.carte:hover,
+.carte:focus-visible {
+  outline-color: var(--l-corail);
+}
+.cap {
+  transition: transform 0.35s ease;
+}
+.carte:hover .cap,
+.carte:focus-visible .cap {
+  transform: scale(1.04);
+}
+.texte {
+  position: relative;
+  padding: 22px 22px 0;
+  display: flex;
+  flex-direction: column;
+}
+.titre {
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-size: 40px;
+  line-height: 1;
+}
+.desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 300px;
+}
+.fleche {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--l-corail);
+  color: var(--l-nuit);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+.capture {
+  position: absolute;
+  left: 22px;
+  height: auto;
+  border-radius: 10px;
+  transform-origin: bottom left;
+}
+
+/* portfolio : le personnage sur téléphone, un grand @ sur papier quadrillé sur ordinateur */
+.cPortfolio {
+  height: 224px;
+  background: #000;
+  border: 1px solid #1e2557;
+}
+.cPortfolio .texte {
+  width: 200px;
+  height: 100%;
+  box-sizing: border-box;
+  padding-bottom: 22px;
+}
+.cPortfolio .titre {
+  margin-top: 12px;
+  line-height: 0.95;
+}
+.cPortfolio .desc {
+  color: #c9cde6;
+}
+.adresse {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--l-corail);
+}
+.pfPerso {
+  position: absolute;
+  width: 240px;
+  height: 300px;
+  max-width: none;
+  right: -32px;
+  top: 6px;
+  transform-origin: top center;
+}
+.arobase {
+  display: none;
+}
+
+.cNexcom {
+  height: 292px;
+  background: var(--l-bleu-nuit);
+}
+.cNexcom .etiquette {
+  color: #a9afd6;
+}
+.cNexcom .desc {
+  color: #d3d7ee;
+}
+.logoNexcom {
+  display: block;
+  margin-top: 14px;
+  width: 150px;
+  color: var(--l-craie);
+}
+.logoNexcom svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cNexcom .capture {
+  width: 300px;
+  bottom: -58px;
+  box-shadow: 0 -8px 30px rgba(5, 7, 25, 0.55);
+}
+
+.cSalonify {
+  height: 292px;
+  background: #22140f;
+}
+.cSalonify .etiquette {
+  color: #c9afa4;
+}
+.cSalonify .desc {
+  margin-top: 8px;
+  color: #e6d6cf;
+}
+.salonifyNom {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.salonifyNom img {
+  width: 38px;
+  height: 38px;
+}
+.cSalonify .capture {
+  width: 330px;
+  bottom: -70px;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Pied ---------- */
+.pied {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 16px 40px;
+  box-sizing: border-box;
+  position: relative;
+}
+.pied svg {
+  width: 100%;
+  height: auto;
+  color: var(--l-craie);
+}
+.piedLigne {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 960px) {
+  .grille {
+    max-width: 1280px;
+    min-height: 100svh;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 440px minmax(0, 1fr);
+    gap: 48px;
+  }
+  .grille::before,
+  .grille::after {
+    display: none;
+  }
+
+  .profil {
+    min-height: 820px;
+    border-radius: 28px;
+    background: #000;
+    border: 1px solid #1e2557;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    box-sizing: border-box;
+  }
+  .perso {
+    display: block;
+    position: absolute;
+    width: 336px;
+    height: 420px;
+    max-width: none;
+    left: 110px;
+    top: 40px;
+  }
+  .barre {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 12px;
+  }
+  .marque {
+    width: 28px;
+    height: 28px;
+  }
+  .barre .rond {
+    background: #000;
+  }
+  .avatar {
+    display: none;
+  }
+  .tete {
+    margin: 0;
+  }
+  .coteV {
+    position: absolute;
+    left: 36px;
+    top: 110px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--l-ardoise);
+  }
+  .coteV i {
+    width: 9px;
+    height: 1px;
+    background: var(--l-ardoise);
+  }
+  .coteV b {
+    flex: 1;
+    border-left: 1px dashed var(--l-ardoise);
+  }
+  .coteV span {
+    writing-mode: vertical-rl;
+  }
+  .note {
+    position: absolute;
+    left: 58px;
+    top: 200px;
+    margin: 0;
+    font-size: 30px;
+    transform: rotate(-6deg);
+  }
+  .identite {
+    position: relative;
+  }
+  .nom {
+    margin: 0;
+  }
+  .nom span {
+    font-size: 64px;
+  }
+  .nom em {
+    font-size: 76px;
+  }
+  .titrePro {
+    margin-top: 16px;
+    font-size: 21px;
+  }
+  .lieu {
+    margin-top: 8px;
+  }
+  .reseaux {
+    margin-top: 20px;
+  }
+  .reseaux .rond {
+    background: #000;
+  }
+
+  .liens {
+    margin: 0;
+  }
+  .titreLiens {
+    height: 28px;
+  }
+  .cartes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .texte {
+    padding: 24px 24px 0;
+  }
+  .titre {
+    font-size: 46px;
+  }
+  .desc {
+    font-size: 15px;
+  }
+  .fleche {
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+  .capture {
+    left: 24px;
+  }
+
+  .cPortfolio {
+    grid-column: 1 / -1;
+    height: 360px;
+    border: 0;
+    background-color: var(--l-indigo-fond);
+    background-image:
+      linear-gradient(rgba(140, 147, 191, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 147, 191, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .cPortfolio .texte {
+    width: auto;
+    padding-bottom: 24px;
+  }
+  .cPortfolio .desc {
+    color: #d3d7ee;
+    max-width: 320px;
+  }
+  .cPortfolio .etiquette {
+    color: #a9afd6;
+  }
+  .adresse {
+    font-size: 14px;
+  }
+  .pfPerso {
+    display: none;
+  }
+  .arobase {
+    display: block;
+    position: absolute;
+    right: 24px;
+    bottom: -64px;
+    font-family: var(--l-serif);
+    font-style: italic;
+    font-size: 300px;
+    line-height: 1;
+    color: var(--l-corail);
+    transform-origin: bottom right;
+  }
+
+  .cNexcom,
+  .cSalonify {
+    height: 396px;
+  }
+  .logoNexcom {
+    margin-top: 16px;
+    width: 170px;
+  }
+  .cNexcom .capture {
+    width: 330px;
+    bottom: -40px;
+  }
+  .salonifyNom img {
+    width: 42px;
+    height: 42px;
+  }
+  .cSalonify .capture {
+    width: 360px;
+    bottom: -86px;
+  }
+
+  .pied {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap,
+  .carte,
+  .rond {
+    transition: none;
+  }
+}

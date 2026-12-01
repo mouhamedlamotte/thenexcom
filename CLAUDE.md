@@ -74,6 +74,10 @@ Servi sur `/@mouhamedlamotte` : la page est dans `apps/web/app/mouhamed-lamotte`
 - Projets mis en avant : Salonify, NexImmo (« fait sur mesure ») et Nexpay (open source) ; le reste en index, l'écran suit la souris. Parcours en timeline : la liste défile, la fiche à droite reste collée.
 - `public/img/portfolio/nexpay-tableau.webp` : maquette du tableau de bord Nexpay, direction validée le 30/11/2026 (graphite #101113, citron #C8F169, DM Sans, disposition à la NexImmo / Salonify ; source : planche « NexpayCitron » de claude.ai/artifact/ApFXS9HmSLwxSz2qr8TMdQ). Données fictives. Utilisée aussi par la landing.
 
+### Page de liens (validée le 01/12/2026)
+
+`/bio` (et `/linktree`, qui redirige) : linktree de Mouhamed, maquette https://claude.ai/artifact/1mqJs83EjpG1kMErxLWcFz. Seulement Portfolio, The nexcom et Salonify, plus les réseaux (**ni WhatsApp ni CV**). Page dans `app/bio`, styles dans `components/bio/bio.module.css`, textes dans `lib/bio.ts`. La capture de nexcom (`public/img/bio/nexcom-site.webp`) est le héros de la landing. Sous le nom, le titre à la LinkedIn « Full Stack Engineer | AI Automation · Agents, MCP & n8n | Data Engineer » (pas « AI Engineer », jugé trop gros).
+
 ### État de la migration
 
 1. ~~Tokens et polices~~ : fait.
