@@ -478,6 +478,19 @@
   line-height: 1.5;
   color: var(--brume);
 }
+/* le titre à la LinkedIn : une partie ne se coupe jamais, le « | » corail reste en fin de ligne */
+.role-titre {
+  font-family: var(--l-display);
+  font-weight: 500;
+  color: var(--craie);
+  max-width: 560px;
+}
+.role-partie {
+  white-space: nowrap;
+}
+.role-barre {
+  color: var(--corail);
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -1624,5 +1637,233 @@
   }
   .colonnes > div:last-child:nth-child(odd) p br {
     display: none;
+  }
+}
+
+/* ---------- Demande de CV (pf-cv.tsx) : fenêtre au centre, feuille du bas sur téléphone ---------- */
+.cv {
+  /* la remise à zéro des marges (preflight) décentre une fenêtre modale : on la recentre */
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--craie);
+  overflow: visible;
+}
+.cv::backdrop {
+  background: rgba(8, 11, 30, 0.78);
+}
+.cv[open] {
+  animation: cv-entre 0.35s var(--doux);
+}
+@keyframes cv-entre {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.cv-boite {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 36px;
+  border-radius: 24px;
+  background: var(--s-bleu);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  outline: 1px dashed rgba(140, 147, 191, 0.45);
+  outline-offset: 10px;
+  font-family: var(--sans);
+}
+.cv-poignee {
+  display: none;
+}
+.cv-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cv-etiquette {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a9afd6;
+}
+.cv-fermer {
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px 0 0;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 147, 191, 0.35);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cv-fermer:hover,
+.cv-fermer:focus-visible {
+  border-color: var(--corail);
+  color: var(--corail);
+}
+.cv-titre {
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.cv-titre em {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--corail);
+}
+.cv-texte {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d3d7ee;
+}
+.cv-texte strong {
+  color: var(--craie);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cv-form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cv-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cv-champ label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.cv-champ label span {
+  font-weight: 400;
+  color: #a9afd6;
+}
+.cv-champ input {
+  height: 52px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid #3a4690;
+  background: var(--s-indigo);
+  color: var(--craie);
+  font: inherit;
+  font-size: 16px;
+}
+.cv-champ input::placeholder {
+  color: #8e94b4;
+}
+.cv-champ input:focus-visible {
+  outline: none;
+  border: 1.5px solid var(--corail);
+}
+.cv-piege {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.cv-erreur {
+  margin: 0;
+  font-size: 14px;
+  color: var(--corail-doux);
+}
+.cv-large {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.cv-large:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.cv-mention {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a9afd6;
+  text-align: center;
+}
+.cv-coche {
+  margin-top: 18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--corail);
+  color: var(--s-nuit);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cv-ok .cv-titre {
+  margin-top: 20px;
+}
+.cv-note {
+  margin: 18px 0 0;
+  font-family: var(--main);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--corail);
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+.cv-ok .cv-large {
+  margin-top: 22px;
+}
+
+@media (max-width: 640px) {
+  .cv {
+    width: 100%;
+    max-height: 100dvh;
+    margin: auto 0 0;
+  }
+  .cv[open] {
+    animation-name: cv-monte;
+  }
+  @keyframes cv-monte {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  .cv-boite {
+    max-height: 92dvh;
+    padding: 12px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+    border-radius: 28px 28px 0 0;
+    outline: 0;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45);
+  }
+  .cv-poignee {
+    display: block;
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: #3a4690;
+    margin: 0 auto 14px;
+  }
+  .cv-titre {
+    font-size: 38px;
+  }
+  .cv-fermer {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv[open] {
+    animation: none;
   }
 }

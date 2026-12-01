@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { portfolio, sectionsPortfolio } from "@/lib/portfolio";
 import { Chevrons, cl } from "./outils";
+import { BoutonCv } from "./pf-cv";
 
 type Etat = "plein" | "ile" | "ouvert";
 const SEUIL = 80;
@@ -113,9 +114,7 @@ export function PfMenu() {
                 </a>
               ))}
             </nav>
-            <a className={cl("btn btn-cor btn-petit")} href={portfolio.cv} target="_blank" rel="noopener">
-              Mon CV
-            </a>
+            <BoutonCv className={cl("btn btn-cor btn-petit")} />
           </div>
 
           <button
@@ -155,9 +154,7 @@ export function PfMenu() {
                 {sec.titre}
               </a>
             ))}
-            <a className={cl("btn btn-cor")} href={portfolio.cv} target="_blank" rel="noopener" onClick={fermer}>
-              Mon CV
-            </a>
+            <BoutonCv className={cl("btn btn-cor")} onClick={fermer} />
           </nav>
         </div>
       </div>

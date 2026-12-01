@@ -9,8 +9,8 @@ import { portfolio } from "./portfolio";
 export const bio = {
   chemin: "/bio",
   note: "oui, je me suis\nfait un linktree",
-  /** Le titre sous le nom, à la LinkedIn (piste B validée le 01/12/2026), séparé par des « | » corail. */
-  titre: ["Full Stack Engineer", "AI Automation · Agents, MCP & n8n", "Data Engineer"],
+  /** Le titre sous le nom, à la LinkedIn, partagé avec le portfolio. */
+  titre: portfolio.titre,
   lieu: "Dakar, Sénégal",
   reseaux: portfolio.reseaux,
   liens: {

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { portfolio } from "@/lib/portfolio";
+import { BoutonCv } from "./pf-cv";
 import { cl } from "./outils";
 
 type Boite = { x: number; y: number; w: number; h: number };
@@ -73,16 +74,26 @@ export function PfHeros() {
                 </span>
               </span>
             </h1>
-            <p className={cl("role apparait")} style={{ "--d": "600ms" } as React.CSSProperties}>
-              Développeur full stack à Dakar. Web, mobile, <em className={cl("s")}>data et IA.</em>
+            <p className={cl("role role-titre apparait")} style={{ "--d": "600ms" } as React.CSSProperties}>
+              {portfolio.titre.map((partie, i) => (
+                <Fragment key={partie}>
+                  {i > 0 && " "}
+                  <span className={cl("role-partie")}>
+                    {partie}
+                    {i < portfolio.titre.length - 1 && (
+                      <span className={cl("role-barre")} aria-hidden>
+                        {" |"}
+                      </span>
+                    )}
+                  </span>
+                </Fragment>
+              ))}
             </p>
             <div className={cl("actions apparait")} style={{ "--d": "750ms" } as React.CSSProperties}>
               <a className={cl("btn btn-cor")} href="#projets">
                 Voir mes projets
               </a>
-              <a className={cl("btn btn-verre")} href={portfolio.cv} target="_blank" rel="noopener">
-                Mon CV
-              </a>
+              <BoutonCv className={cl("btn btn-verre")} />
             </div>
           </div>
           <figure ref={perso} className={cl("perso entre")} style={{ "--d": "350ms" } as React.CSSProperties}>

@@ -6,6 +6,7 @@ import { PfMenu } from "@/components/portfolio/pf-menu";
 import { PfParcours } from "@/components/portfolio/pf-parcours";
 import { PfProjets } from "@/components/portfolio/pf-projets";
 import { cl } from "@/components/portfolio/outils";
+import { BoutonCv, PfCv } from "@/components/portfolio/pf-cv";
 import { portfolio, stack } from "@/lib/portfolio";
 import { site } from "@/lib/site";
 
@@ -96,9 +97,7 @@ export default function PortfolioPage() {
                 On travaille <em>ensemble ?</em>
               </h2>
               <div className={cl("actions")}>
-                <a className={cl("btn btn-cor")} href={portfolio.cv} target="_blank" rel="noopener">
-                  Mon CV
-                </a>
+                <BoutonCv className={cl("btn btn-cor")} />
                 <a className={cl("btn btn-verre")} href={portfolio.reseaux.find((r) => r.nom === "LinkedIn")?.href} target="_blank" rel="noopener">
                   LinkedIn
                 </a>
@@ -123,6 +122,7 @@ export default function PortfolioPage() {
           <span>Dakar, Sénégal</span>
         </div>
       </footer>
+      <PfCv />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );

@@ -10,9 +10,9 @@ export const portfolio = {
   chemin: "/@mouhamedlamotte",
   nom: "Mouhamed Lamotte",
   pseudo: "undefined.dev",
+  /** Le titre à la LinkedIn, sous le nom (portfolio et /bio), validé le 01/12/2026. « AI Engineer » a été écarté. */
+  titre: ["Full Stack Engineer", "AI Automation · Agents, MCP & n8n", "Data Engineer"],
   email: "mouhamedlamotte.dev@gmail.com",
-  /** Le CV en PDF (public/cv) : remplacer le fichier pour le mettre à jour. */
-  cv: "/cv/CV-Mouhameth-Lamotte.pdf",
   reseaux: [
     { nom: "E-mail", label: "mouhamedlamotte.dev@gmail.com", href: "mailto:mouhamedlamotte.dev@gmail.com" },
     { nom: "GitHub", label: "mouhamedlamotte", href: "https://github.com/mouhamedlamotte" },
@@ -126,7 +126,7 @@ export type Etape = {
   texte: string;
   qui: string;
   role: string;
-  type: "Expérience" | "Formation";
+  type: "Expérience";
   tech: string;
   /** L'année en grand sur le badge, la couleur du badge et celle de son cordon. */
   an: string;
@@ -136,7 +136,7 @@ export type Etape = {
   logo?: string;
 };
 
-/** Le parcours, du plus récent au plus ancien. */
+/** Le parcours, du plus récent au plus ancien : seulement les expériences (la formation a été retirée le 01/12/2026). */
 export const parcours: Etape[] = [
   {
     date: "Déc. 2025 → aujourd'hui",
@@ -209,34 +209,6 @@ export const parcours: Etape[] = [
     logo: `${IMG}/logos/subito.webp`,
   },
   {
-    date: "2024",
-    quand: "2024",
-    titre: "Sonatel Academy · développeur data",
-    texte: "Une formation intensive, au plus près du terrain : développement et analyse de données.",
-    qui: "Sonatel Academy",
-    an: "2024",
-    fond: "#d6f1fb",
-    cordon: "#0a8fc6",
-    role: "Certification développeur data",
-    type: "Formation",
-    tech: "Django · Elasticsearch · Kibana · Next.js · MongoDB · Redis",
-    logo: `${IMG}/logos/sa.webp`,
-  },
-  {
-    date: "2023",
-    quand: "2023",
-    titre: "UCAD · licence",
-    texte: "Interrompue par les manifestations de la présidentielle. C'est ce qui m'a poussé vers Sonatel Academy.",
-    qui: "Université Cheikh Anta Diop",
-    an: "2023",
-    fond: "#e4e0f7",
-    cordon: "#6b55c9",
-    role: "Licence, non terminée",
-    type: "Formation",
-    tech: "",
-    logo: `${IMG}/logos/ucad.webp`,
-  },
-  {
     date: "Juillet 2022",
     quand: "Juillet 2022",
     titre: "Santé de Cœur · le déclic",
@@ -249,19 +221,5 @@ export const parcours: Etape[] = [
     type: "Expérience",
     tech: "Django · PayTech · PostgreSQL · Firestore",
     logo: `${IMG}/logos/sdc.webp`,
-  },
-  {
-    date: "2022",
-    quand: "2022",
-    titre: "Lycée de Pété · bac S2",
-    texte: "Sciences expérimentales. Le début de tout.",
-    qui: "Lycée de Pété",
-    an: "2022",
-    fond: "#eef1f8",
-    cordon: "#6f77a8",
-    role: "Baccalauréat S2",
-    type: "Formation",
-    tech: "",
-    logo: `${IMG}/logos/default.webp`,
   },
 ];
