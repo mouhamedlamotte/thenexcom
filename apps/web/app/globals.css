@@ -1268,162 +1268,104 @@ h1.titre em.s {
   color: var(--l-brume);
 }
 
-/* 1. Le chat */
-.chat {
-  width: min(100%, 880px);
-  margin-inline: auto;
-  padding: 2px;
-  border-radius: 28px;
-  background: var(--l-corail);
-  box-shadow: 0 0 90px -24px rgba(242, 96, 74, 0.75);
-}
-.chat-in {
-  border-radius: 26px;
-  background: var(--l-nuit);
-  overflow: hidden;
-}
-.chat-tete {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 22px;
-  border-bottom: 1px solid var(--l-ligne);
-}
-.chat-avatar {
-  flex: none;
+/* 1. L'assistant : la conversation à gauche, « ton logiciel » qui réagit à droite */
+.assist {
   display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--l-indigo-fond);
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px);
 }
-.chat-avatar svg {
-  width: 20px;
-  height: 20px;
-  fill: var(--l-corail);
-}
-.chat-nom {
+.assist-gauche {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-.chat-nom b {
-  font-size: 15px;
+.assist h3 {
+  margin: 0;
+  font-family: var(--l-display);
+  font-weight: 500;
+  font-size: clamp(36px, 3.6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
-.chat-nom small {
-  font-size: 13px;
-  color: #5ee6a8;
+.assist h3 em {
+  font-size: 1.23em;
+  letter-spacing: 0;
 }
-.chat-fil {
-  height: 440px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-}
-/* les messages partent du bas, comme dans une messagerie */
-.chat-fil > :first-child {
-  margin-top: auto;
-}
-.chat-echange {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.chat-fil p {
+.assist p,
+.assist ul,
+.assist dl,
+.assist dd,
+.assist h4 {
   margin: 0;
 }
-.chat-moi,
-.chat-lui {
-  max-width: min(85%, 560px);
-  padding: 12px 16px;
-  font-size: 16px;
-  line-height: 1.5;
-  animation: chat-bulle 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.assist ul {
+  list-style: none;
+  padding: 0;
 }
-.chat-moi {
+.assist .assist-texte {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--l-brume);
+}
+.assist-fil {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 300px;
+  padding-block: 24px;
+}
+.assist-fil > * {
+  animation: assist-entre 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.assist .assist-demande {
   align-self: flex-end;
+  max-width: 340px;
+  padding: 12px 16px;
   border-radius: 20px 20px 6px 20px;
   background: var(--l-corail);
   color: var(--l-nuit);
   font-weight: 600;
+  line-height: 1.45;
 }
-.chat-lui {
-  align-self: flex-start;
-  border-radius: 20px 20px 20px 6px;
-  background: var(--l-indigo-fond);
-}
-.chat-lui ul {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-.chat-lui li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  padding: 8px 0;
-  border-top: 1px dashed var(--l-indigo-clair);
-  font-size: 14px;
-  color: var(--l-brume);
-}
-.chat-lui li svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: #5ee6a8;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.chat-lui code {
-  font-size: 12px;
-  color: #a99dff;
-}
-.chat-bilan {
-  background: var(--l-indigo);
-  font-weight: 600;
-}
-.chat-ecrit {
-  display: flex;
-  gap: 5px;
-  width: fit-content;
-}
-.chat-ecrit i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--l-brume);
-  animation: ia-clignote 0.9s infinite;
-}
-.chat-ecrit i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.chat-ecrit i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.chat-bas {
+.assist-fil ul {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 18px 18px;
-  border-top: 1px solid var(--l-ligne);
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px dashed var(--l-indigo-clair);
 }
-.chat-choix {
+.assist-fil li {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 14px;
+  color: var(--l-brume);
+  animation: assist-entre 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.chat-choix button {
-  min-height: 40px;
-  padding: 0 14px;
+.assist-fil code {
+  font-size: 12px;
+  color: #a3abe0;
+}
+.assist .assist-bilan {
+  font-family: var(--l-serif);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.assist-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--l-ligne);
+}
+.assist-choix button {
+  min-height: 44px;
+  padding: 0 18px;
   border: 1px solid var(--l-indigo-clair);
   border-radius: 999px;
   background: transparent;
@@ -1432,57 +1374,256 @@ h1.titre em.s {
   font-size: 14px;
   cursor: pointer;
 }
-.chat-choix button:hover {
+.assist-choix button:hover,
+.assist-choix button[aria-pressed="true"] {
   border-color: var(--l-corail);
 }
-.chat-saisie {
+.assist-choix button[aria-pressed="true"] {
+  background: var(--l-bleu-nuit);
+}
+/* hauteur fixe : changer de demande ne déplace rien */
+.assist-logiciel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 680px;
+  overflow: hidden;
+  border: 1px solid var(--l-ligne);
+  border-radius: 18px;
+  background: #10153a;
+}
+.assist-barre {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 6px 6px 6px 20px;
-  border-radius: 999px;
-  background: var(--l-nuit-2);
-  border: 1px solid var(--l-ligne);
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--l-ligne);
 }
-.chat-saisie span {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.assist-barre i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--l-indigo-clair);
 }
-.chat-saisie .vide {
+.assist-barre span {
+  margin-left: 12px;
+  font-size: 12px;
   color: var(--l-ardoise);
 }
-.chat-saisie i {
-  flex: none;
+.assist-vue {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 32px 36px;
+  animation: assist-entre 0.35s ease;
+}
+.assist-vue-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.assist h4 {
+  font-family: var(--l-display);
+  font-weight: 500;
+  font-size: 28px;
+}
+.assist-vue-tete p {
+  text-align: right;
+}
+.assist-vue-tete small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--l-ardoise);
+}
+.assist-vue-tete b {
+  font-size: 32px;
+}
+.assist .assist-factures {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+}
+.assist-factures li {
+  flex: 1;
   display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--l-indigo);
+  grid-template-columns: minmax(0, 1fr) 150px 100px 116px;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px;
+  border-top: 1px solid var(--l-ligne);
+  transition: background-color 0.4s;
 }
-.chat-saisie i.pret {
-  background: var(--l-corail);
+.assist-factures li.vise {
+  background: var(--l-bleu-nuit);
 }
-.chat-saisie svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: var(--l-craie);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.assist-factures b {
+  font-size: 17px;
 }
-.chat-saisie i.pret svg {
-  stroke: var(--l-nuit);
+.assist-echeance {
+  font-size: 14px;
+  color: var(--l-ardoise);
 }
-@keyframes chat-bulle {
+.vise .assist-echeance {
+  color: var(--l-brume);
+}
+.assist-montant {
+  text-align: right;
+  white-space: nowrap;
+}
+.assist-etat {
+  justify-self: end;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.assist-etat.relancee {
+  border-style: dashed;
+}
+.ton-corail {
+  color: var(--l-corail);
+}
+.ton-retard {
+  color: #ff8a76;
+}
+.ton-beurre {
+  color: #f4cf7a;
+}
+.ton-menthe {
+  color: #7ee0b8;
+}
+.ton-ardoise {
+  color: var(--l-ardoise);
+}
+.assist .assist-total {
+  display: flex;
+  flex-direction: column;
+  margin-top: 56px;
+}
+.assist-total b {
+  font-size: clamp(64px, 14cqw, 104px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.assist-total small {
+  font-size: 16px;
+  color: var(--l-ardoise);
+}
+.assist-parts {
+  display: flex;
+  gap: 4px;
+  height: 56px;
+  margin-top: 56px;
+}
+.assist-parts i {
+  flex-basis: 0;
+  border-radius: 8px;
+  background: currentColor;
+}
+.assist .assist-modes {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 24px;
+  font-size: 18px;
+}
+.assist-modes dt,
+.assist-modes dd {
+  padding-block: 18px;
+  border-top: 1px solid var(--l-ligne);
+}
+.assist .assist-agenda {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+}
+.assist-agenda li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--l-ligne);
+}
+.assist-agenda span {
+  width: 56px;
+  font-size: 14px;
+  color: var(--l-ardoise);
+}
+.assist-agenda b {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 68px;
+  padding: 0 20px;
+  border: 1.5px dashed var(--l-ligne);
+  border-radius: 12px;
+  transition:
+    background-color 0.4s,
+    border-color 0.4s;
+}
+.assist-agenda .occupe {
+  border-style: solid;
+  border-color: var(--l-bleu-nuit);
+  background: var(--l-bleu-nuit);
+}
+.assist-agenda .nouveau {
+  border-color: var(--l-corail);
+}
+.assist-agenda .pris {
+  background: rgba(242, 96, 74, 0.12);
+}
+@keyframes assist-entre {
   from {
     opacity: 0;
     translate: 0 8px;
+  }
+}
+/* colonne étroite : l'échéance passe sous le nom */
+@container (max-width: 560px) {
+  .assist-vue {
+    padding: 24px 18px;
+  }
+  .assist-factures li {
+    grid-template-columns: minmax(0, 1fr) auto 100px;
+    grid-template-areas:
+      "client montant etat"
+      "echeance montant etat";
+    align-content: center;
+    gap: 2px 10px;
+    padding: 0 8px;
+  }
+  .assist-factures b {
+    grid-area: client;
+  }
+  .assist-echeance {
+    grid-area: echeance;
+    font-size: 13px;
+  }
+  .assist-montant {
+    grid-area: montant;
+  }
+  .assist-etat {
+    grid-area: etat;
+  }
+}
+@media (max-width: 1099px) {
+  .assist {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .assist-fil {
+    min-height: 270px;
   }
 }
 
@@ -1964,9 +2105,7 @@ h1.titre em.s {
   .ia *,
   .ia *::before {
     animation: none !important;
-  }
-  .chat-fil {
-    scroll-behavior: auto;
+    transition: none !important;
   }
 }
 
@@ -2714,15 +2853,6 @@ a.vis:focus-visible .vis-in {
   }
   .ia-demo {
     gap: 24px;
-  }
-  .chat-fil {
-    height: 520px;
-    padding: 16px;
-  }
-  .chat-moi,
-  .chat-lui {
-    max-width: 92%;
-    font-size: 15px;
   }
   /* le contrat se lit : texte à taille fixe, feuille raccourcie après le premier article */
   .feuilles {

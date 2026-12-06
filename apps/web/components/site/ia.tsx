@@ -1,5 +1,5 @@
 import { ia } from "@/lib/content";
-import { Chat } from "./ia-chat";
+import { Assistant } from "./ia-chat";
 import { IaResume } from "./ia-resume";
 
 /* Données d'exemple des démonstrations (fictives). Les outils MCP sont ceux d'une vraie application de facturation. */
@@ -74,8 +74,7 @@ export function Ia() {
 
         <div className="ia-demos">
           <article id="ia-agents" className="ia-demo">
-            <Tete {...ia.agents} />
-            <Chat />
+            <Assistant />
           </article>
 
           <article id="ia-automatisations" className="ia-demo">

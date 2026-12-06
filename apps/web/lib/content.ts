@@ -131,8 +131,9 @@ export const ia = {
     { id: "documents", nom: "Documents", texte: "Lit tes contrats" },
   ],
   agents: {
-    titre: "Tu écris, c'est fait",
-    texte: "« Relance les impayés » : elle retrouve les factures en retard, envoie les messages et te dit combien il reste à encaisser.",
+    titre: "Tu écris,",
+    fort: "c'est fait.",
+    texte: "Tu demandes avec tes mots. L'assistant agit dans ton logiciel, et tu vois les lignes changer.",
   },
   automatisations: {
     titre: "Ce qui se répète se fait seul",

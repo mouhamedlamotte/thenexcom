@@ -1,182 +1,230 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { ia } from "@/lib/content";
 
-/* Conversations d'exemple (données fictives). */
-type Cas = { bouton: string; demande: string; annonce: string; actions: { outil?: string; texte: string }[]; bilan: string };
+/*
+ * L'assistant : la conversation à gauche (sans boîte), « ton logiciel » à droite, où l'on voit
+ * l'effet de la demande. Maquette : claude.ai/artifact/LKxkrkC21V18GW93fMbt1U (piste A).
+ * Données fictives.
+ */
+type Cas = { bouton: string; demande: string; bilan: string; actions: { outil?: string; texte: string }[] };
 
 const CAS: Cas[] = [
   {
     bouton: "Relancer les retards",
     demande: "Relance les factures en retard de plus de 10 jours.",
-    annonce: "Je regarde les factures.",
     actions: [
       { outil: "list_invoices", texte: "3 factures en retard" },
-      { outil: "send_invoice_reminder", texte: "Ets Ndiaye · 120 000 F" },
-      { outil: "send_invoice_reminder", texte: "Mme Sow · 55 000 F" },
-      { outil: "send_invoice_reminder", texte: "M. Diallo · 35 000 F" },
+      { outil: "send_invoice_reminder", texte: "Ets Ndiaye" },
+      { outil: "send_invoice_reminder", texte: "Mme Sow" },
+      { outil: "send_invoice_reminder", texte: "M. Diallo" },
     ],
-    bilan: "C'est fait : 3 relances envoyées, 210 000 F à encaisser.",
+    bilan: "3 relances envoyées.",
   },
   {
     bouton: "Le point de la caisse",
     demande: "Fais-moi le point de la caisse d'aujourd'hui.",
-    annonce: "Je lis les ventes du jour.",
     actions: [{ texte: "7 ventes lues" }, { texte: "Totaux par mode de paiement" }],
-    bilan: "45 000 F encaissés : 23 000 en espèces, 17 000 en mobile money, 5 000 par carte.",
+    bilan: "45 000 F encaissés.",
   },
   {
     bouton: "Prendre un rendez-vous",
     demande: "Ajoute un rendez-vous demain à 10 h pour Awa.",
-    annonce: "Je vérifie le créneau.",
     actions: [{ texte: "Créneau libre" }, { texte: "Rendez-vous créé" }, { texte: "Confirmation envoyée à Awa" }],
-    bilan: "C'est noté : demain à 10 h, et Awa est prévenue.",
+    bilan: "C'est noté, Awa est prévenue.",
   },
 ];
 
-/* Étapes d'un échange : 1 demande envoyée, 2 l'agent écrit, puis une action à la fois, puis le bilan. */
-const fin = (c: Cas) => c.actions.length + 3;
-const complet = (i: number) => ({ cas: i, etape: fin(CAS[i]!) });
+/* `rang` : étape à laquelle la facture est relancée. */
+const FACTURES = [
+  { client: "Ets Ndiaye", echeance: "18 jours de retard", montant: "120 000 F", rang: 2 },
+  { client: "Mme Sow", echeance: "14 jours de retard", montant: "55 000 F", rang: 3 },
+  { client: "M. Diallo", echeance: "11 jours de retard", montant: "35 000 F", rang: 4 },
+  { client: "Salon Awa", echeance: "dans 4 jours", montant: "25 000 F" },
+  { client: "Mme Fall", echeance: "réglée", montant: "60 000 F", payee: true },
+  { client: "M. Ba", echeance: "réglée", montant: "15 000 F", payee: true },
+];
 
-export function Chat() {
-  const [fil, setFil] = useState([complet(0)]);
-  const [brouillon, setBrouillon] = useState("");
+const PAIEMENTS = [
+  { mode: "Espèces", montant: "23 000 F", part: 23, ton: "ton-corail" },
+  { mode: "Mobile money", montant: "17 000 F", part: 17, ton: "ton-beurre" },
+  { mode: "Carte", montant: "5 000 F", part: 5, ton: "ton-menthe" },
+];
+
+const CRENEAUX = [
+  { heure: "09:00", qui: "Mariama · tresses" },
+  { heure: "10:00", nouveau: true },
+  { heure: "11:00", qui: "Fatou · coupe" },
+  { heure: "12:00" },
+  { heure: "14:00", qui: "Khady · soins" },
+  { heure: "15:00" },
+];
+
+/* Étapes : 0 la demande, puis une action à la fois, puis le bilan. */
+const fin = (c: Cas) => c.actions.length + 1;
+
+export function Assistant() {
+  const [{ cas, etape }, setEtat] = useState({ cas: 0, etape: fin(CAS[0]!) });
   const boite = useRef<HTMLDivElement>(null);
-  const messages = useRef<HTMLDivElement>(null);
-  const minuteurs = useRef<number[]>([]);
+  const minuteur = useRef(0);
+  const c = CAS[cas]!;
 
-  const arreter = () => {
-    minuteurs.current.forEach(window.clearTimeout);
-    minuteurs.current = [];
-  };
-  const plusTard = (ms: number, f: () => void) => minuteurs.current.push(window.setTimeout(f, ms));
-
-  /** Compose la demande, l'envoie, puis déroule la réponse. L'échange précédent est d'abord terminé. */
-  const envoyer = (i: number, garder = true) => {
-    arreter();
-    const c = CAS[i]!;
-    const avant = (f: typeof fil) => (garder ? f.map((e) => complet(e.cas)).slice(-3) : []);
+  const jouer = (i: number) => {
+    window.clearInterval(minuteur.current);
+    const dernier = fin(CAS[i]!);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setBrouillon("");
-      setFil((f) => [...avant(f), complet(i)]);
+      setEtat({ cas: i, etape: dernier });
       return;
     }
-    setFil(avant);
-    /* la saisie : rapide, comme quelqu'un qui sait ce qu'il veut */
-    const pas = 14;
-    for (let n = 1; n <= c.demande.length; n++) plusTard(n * pas, () => setBrouillon(c.demande.slice(0, n)));
-    let t = c.demande.length * pas + 180;
-    const etape = (n: number) => setFil((f) => [...f.slice(0, -1), { cas: i, etape: n }]);
-    plusTard(t, () => {
-      setBrouillon("");
-      setFil((f) => [...f, { cas: i, etape: 1 }]);
-    });
-    plusTard((t += 250), () => etape(2));
-    t += 450;
-    for (let n = 3; n <= fin(c); n++) {
-      plusTard(t, () => etape(n));
-      t += 330;
-    }
+    let n = 0;
+    setEtat({ cas: i, etape: n });
+    minuteur.current = window.setInterval(() => {
+      setEtat({ cas: i, etape: ++n });
+      if (n >= dernier) window.clearInterval(minuteur.current);
+    }, 450);
   };
 
   useEffect(() => {
     const el = boite.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    /* La première conversation se joue quand le chat arrive à l'écran. */
-    if (el.getBoundingClientRect().top > window.innerHeight * 0.6) setFil([]);
+    /* La première demande se joue quand la conversation arrive à l'écran (le bloc entier est trop haut sur tablette). */
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.6) setEtat({ cas: 0, etape: 0 });
     const io = new IntersectionObserver(
       ([e]) => {
         if (e?.isIntersecting) {
           io.disconnect();
-          envoyer(0, false);
+          jouer(0);
         }
       },
-      { threshold: 0.4 },
+      { threshold: 0.6 },
     );
     io.observe(el);
     return () => {
       io.disconnect();
-      arreter();
+      window.clearInterval(minuteur.current);
     };
-    // envoyer ne lit que des refs et des setters stables
+    // jouer ne lit que des refs et des setters stables
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* le chat suit le dernier message */
-  useEffect(() => {
-    const m = messages.current;
-    if (m) m.scrollTop = m.scrollHeight;
-  }, [fil]);
-
   return (
-    <div ref={boite} className="chat">
-      <div className="chat-in">
-        <div className="chat-tete">
-          <span className="chat-avatar" aria-hidden>
-            <svg viewBox="220 220 560 560">
-              <polygon points="220,220 343.2,220 516.8,500 343.2,780 220,780 393.6,500" />
-              <polygon points="780,220 656.8,220 483.2,500 656.8,780 780,780 606.4,500" />
-            </svg>
-          </span>
-          <span className="chat-nom">
-            <b>L&apos;assistant de ton produit</b>
-            <small>en ligne</small>
-          </span>
-        </div>
+    <div className="assist">
+      <div className="assist-gauche">
+        <h3>
+          {ia.agents.titre}
+          <br />
+          <em className="s">{ia.agents.fort}</em>
+        </h3>
+        <p className="assist-texte">{ia.agents.texte}</p>
 
-        <div ref={messages} className="chat-fil" aria-live="polite">
-          {fil.map((e, k) => {
-            const c = CAS[e.cas]!;
-            const faites = Math.max(0, e.etape - 2);
-            return (
-              <div className="chat-echange" key={k}>
-                {e.etape >= 1 && <p className="chat-moi">{c.demande}</p>}
-                {e.etape === 2 && (
-                  <p className="chat-lui chat-ecrit" aria-label="L'assistant écrit">
-                    <i />
-                    <i />
-                    <i />
-                  </p>
-                )}
-                {e.etape >= 3 && (
-                  <div className="chat-lui">
-                    <span>{c.annonce}</span>
-                    <ul>
-                      {c.actions.slice(0, faites).map((a) => (
-                        <li key={a.texte}>
-                          <svg viewBox="0 0 20 20" aria-hidden>
-                            <path d="M3 10l5 5 9-10" />
-                          </svg>
-                          {a.outil && <code>{a.outil}</code>}
-                          <span>{a.texte}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {e.etape >= fin(c) && <p className="chat-lui chat-bilan">{c.bilan}</p>}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="chat-bas">
-          <div className="chat-choix" role="group" aria-label="Essayer une demande">
-            {CAS.map((c, i) => (
-              <button key={c.bouton} type="button" onClick={() => envoyer(i)}>
-                {c.bouton}
-              </button>
+        <div ref={boite} className="assist-fil" aria-live="polite">
+          <p className="assist-demande">{c.demande}</p>
+          <ul>
+            {c.actions.slice(0, etape).map((a) => (
+              <li key={a.texte}>
+                {a.outil && <code>{a.outil}</code>}
+                <span>{a.texte}</span>
+              </li>
             ))}
-          </div>
-          <div className="chat-saisie" aria-hidden>
-            <span className={brouillon ? "" : "vide"}>{brouillon || "Choisis une demande ci-dessus"}</span>
-            <i className={brouillon ? "pret" : ""}>
-              <svg viewBox="0 0 20 20">
-                <path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" />
-              </svg>
-            </i>
-          </div>
+          </ul>
+          {etape >= fin(c) && <p className="assist-bilan">{c.bilan}</p>}
         </div>
+
+        <div className="assist-choix" role="group" aria-label="Essayer une demande">
+          {CAS.map((x, i) => (
+            <button key={x.bouton} type="button" aria-pressed={i === cas} onClick={() => jouer(i)}>
+              {x.bouton}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="assist-logiciel">
+        <div className="assist-barre">
+          <i />
+          <i />
+          <i />
+          <span>ton logiciel</span>
+        </div>
+
+        {cas === 0 && (
+          <div className="assist-vue">
+            <div className="assist-vue-tete">
+              <h4>Factures</h4>
+              <p>
+                <small>En retard</small>
+                <b>210 000 F</b>
+              </p>
+            </div>
+            <ul className="assist-factures">
+              {FACTURES.map((f) => {
+                const relancee = f.rang !== undefined && etape >= f.rang;
+                const [etat, ton] = f.payee
+                  ? ["Payée", "ton-menthe"]
+                  : f.rang === undefined
+                    ? ["À venir", "ton-ardoise"]
+                    : relancee
+                      ? ["Relancée", "ton-beurre relancee"]
+                      : ["En retard", "ton-retard"];
+                return (
+                  <li key={f.client} className={f.rang !== undefined && etape >= 1 ? "vise" : undefined}>
+                    <b>{f.client}</b>
+                    <span className="assist-echeance">{f.echeance}</span>
+                    <span className="assist-montant">{f.montant}</span>
+                    <span className={`assist-etat ${ton}`}>{etat}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        {cas === 1 && (
+          <div className="assist-vue">
+            <div className="assist-vue-tete">
+              <h4>Caisse du jour</h4>
+            </div>
+            <p className="assist-total">
+              <b>45 000 F</b>
+              <small>7 ventes</small>
+            </p>
+            <div className="assist-parts" aria-hidden>
+              {PAIEMENTS.map((p) => (
+                <i key={p.mode} className={p.ton} style={{ flexGrow: p.part }} />
+              ))}
+            </div>
+            <dl className="assist-modes">
+              {PAIEMENTS.map((p) => (
+                <Fragment key={p.mode}>
+                  <dt className={p.ton}>{p.mode}</dt>
+                  <dd>{p.montant}</dd>
+                </Fragment>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {cas === 2 && (
+          <div className="assist-vue">
+            <div className="assist-vue-tete">
+              <h4>Agenda de demain</h4>
+            </div>
+            <ul className="assist-agenda">
+              {CRENEAUX.map((h) => {
+                const pris = h.nouveau && etape >= 2;
+                return (
+                  <li key={h.heure}>
+                    <span>{h.heure}</span>
+                    <b className={h.nouveau ? (pris ? "nouveau pris" : "nouveau") : h.qui ? "occupe" : "libre"}>
+                      {pris ? "Awa · rendez-vous confirmé" : h.qui}
+                    </b>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

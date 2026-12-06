@@ -71,36 +71,25 @@ export default function BioPage() {
     <div className={s.page}>
       <div className={s.grille}>
         <header className={s.profil}>
-          <Image className={s.perso} src={PERSO} alt="" width={336} height={420} sizes="336px" priority />
-
           <div className={s.barre}>
             <LogoMark className={s.marque} title="nexcom" />
             <span className={s.etiquette}>{portfolio.pseudo}</span>
             <Partager className={s.rond} />
           </div>
 
-          <div className={s.coteV} aria-hidden>
-            <i />
-            <b />
-            <span>300 px</span>
-            <b />
-            <i />
-          </div>
-
-          <div className={s.tete}>
-            <div className={s.avatar}>
-              <div className={s.cote} aria-hidden>
-                <i />
-                <b />
-                112
-                <b />
-                <i />
-              </div>
-              <div className={s.rondPhoto}>
-                <Image src={PERSO} alt="Mouhamed Lamotte, dessiné" width={540} height={675} sizes="540px" priority />
-              </div>
-            </div>
+          {/* le personnage en pied, entier à toutes les tailles */}
+          <div className={s.scene}>
+            <Image className={s.perso} src={PERSO} alt="Mouhamed Lamotte, dessiné, en pied" width={336} height={420} sizes="336px" priority />
             <p className={s.note}>{bio.note}</p>
+            {/* la cote donne sa vraie longueur : 420 px sur téléphone, 160 px sur ordinateur */}
+            <div className={s.coteV} aria-hidden>
+              <i />
+              <b />
+              <span className={s.coteTel}>420 px</span>
+              <span className={s.coteOrdi}>160 px</span>
+              <b />
+              <i />
+            </div>
           </div>
 
           <div className={s.identite}>

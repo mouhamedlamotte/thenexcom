@@ -48,7 +48,7 @@ Maquette : https://claude.ai/artifact/JBdZozaBBwcESbekR8JKbc. Sections : héros,
 - IA, au premier plan juste après le héros (« L'IA au centre de ton produit. », sans surtitre ni icône) : agents, automatisations (n8n), MCP, assistant client, lecture de documents, tout visible et animé, sans onglets. Les noms d'outils MCP viennent de nexcom-invoice ; les données sont fictives.
 - Les deux x 3D (héros et appel final) partagent matière et lumières : `components/site/x-3d.ts`. Pas de halo derrière celui du bas.
 - Animations : **pas d'apparitions au défilement** (jugées vues et revues), mais les visuels **vivent** en boucle (livreur sur la carte, page qui défile, maquette qui devient écran, notifications dans le bento ; pause hors écran, `hors-champ.tsx`). Au survol, seulement « » » sur les boutons corail (la loupe à viseur a été retirée à la demande de Mouhamed).
-- L'agent est un chat (`ia-chat.tsx`) : réponse rapide, demandes à cliquer.
+- Agent (revu le 06/12/2026, maquette https://claude.ai/artifact/LKxkrkC21V18GW93fMbt1U, piste A) : `ia-chat.tsx`, conversation **sans boîte** à gauche, « ton logiciel » à droite qui réagit (factures relancées, caisse, agenda) ; réponse rapide, demandes à cliquer. La boîte de chat à halo orange est rejetée.
 - Les deux x arrivent en « >> » (next) en premier, sans attendre.
 - Héros : le x se cale avec les `offset*` (jamais `getBoundingClientRect` sur le titre animé), sinon il saute au chargement.
 - Les images d'applications sont des liens (`adresses` dans `lib/content.ts`), au survol, cadre pointillé corail autour de **tout le bloc** et image légèrement agrandie. NexImmo = « sur mesure », AlpiGo = « app pour un client ». Nexpay pointe sur `nexpay.thenexcom.com` (à mettre en ligne par Mouhamed) avec un lien GitHub en plus.
@@ -82,6 +82,8 @@ Servi sur `/@mouhamedlamotte` : la page est dans `apps/web/app/mouhamed-lamotte`
 ### Page de liens (validée le 01/12/2026)
 
 `/bio` (et `/linktree`, qui redirige) : linktree de Mouhamed, maquette https://claude.ai/artifact/1mqJs83EjpG1kMErxLWcFz. Seulement Portfolio, The nexcom et Salonify, plus les réseaux (**ni WhatsApp ni CV**). Page dans `app/bio`, styles dans `components/bio/bio.module.css`, textes dans `lib/bio.ts`. La capture de nexcom (`public/img/bio/nexcom-site.webp`) est le héros de la landing. Sous le nom, le titre à la LinkedIn « Full Stack Engineer | AI Automation · Agents, MCP & n8n | Data Engineer » (pas « AI Engineer », jugé trop gros).
+
+Revue du 06/12/2026 (maquette https://claude.ai/artifact/Jx8wNzsX73bLZyAvXXnzyD) : sur ordinateur **rien ne défile**, tout tient dans la hauteur de la fenêtre (sauf sous 560 px) ; réseaux centrés sous un trait pointillé ; sur téléphone, le personnage **en pied** dans un panneau noir, plus d'avatar rond.
 
 ### État de la migration
 
